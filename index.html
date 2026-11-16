@@ -3,669 +3,1057 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>전자칠판용 시험시간표</title>
+    <title>전자칠판용 스마트 시험시간표</title>
+    <!-- Tailwind CSS 로드 -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Noto Sans KR & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800;900&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400&display=swap');
-        
         body {
             font-family: 'Noto Sans KR', sans-serif;
-            background-color: #0f172a;
-            color: #ffffff;
-            overflow: hidden;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            padding: 1.5rem 2rem;
-            position: relative;
+            background-color: #0b1120;
+            color: #f8fafc;
+            user-select: none;
         }
-
-        /* Header Layout */
-        header {
-            flex-shrink: 0;
-            margin-bottom: 1.5rem;
-            border-bottom: 3px solid #1e293b;
-            padding-bottom: 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-        }
-
-        .header-titles {
-            display: flex;
-            align-items: baseline;
-            gap: 2rem;
-        }
-
-        #displayTitleLeft {
-            font-size: 2.8rem;
-            font-weight: 900;
-            color: #ffffff;
-            letter-spacing: -0.02em;
-        }
-
-        #displayTitleRight {
-            font-size: 2.8rem;
-            font-weight: 900;
-            color: #ffffff;
-            letter-spacing: -0.02em;
-        }
-
-        #displaySubtitle {
-            font-size: 1.3rem;
-            color: #cbd5e1;
-            font-weight: 500;
-        }
-
-        /* Main Dashboard Grid */
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: 0.8fr 1.2fr;
-            gap: 2rem;
-            flex: 1;
-            min-height: 0;
-        }
-
-        .left-column {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            min-height: 0;
-        }
-
-        .notice-section {
-            background: rgba(30, 41, 59, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 2rem;
-            padding: 1.5rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-            text-align: center;
-        }
-
-        .date-box {
-            background: rgba(59, 130, 246, 0.1);
-            border: 1px solid rgba(59, 130, 246, 0.2);
-            border-radius: 1.2rem;
-            padding: 0.8rem;
-            margin-bottom: 1rem;
-        }
-
-        #displayNotices {
-            flex: 1;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            gap: 0.75rem;
-            text-align: left;
-            padding-right: 0.5rem;
-        }
-
-        .status-column {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            flex-shrink: 0;
-        }
-
-        .status-card {
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 1rem;
-            padding: 0.6rem 1.2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .status-label { font-size: 1.2rem; font-weight: 800; color: #ffffff; }
-        .status-value { font-size: 2.2rem; font-weight: 900; font-family: 'JetBrains Mono', monospace; line-height: 1; color: #ffffff; }
-
-        /* 좌우 분할식 결시자 정보 박스 구조화 및 폰트 크기 업그레이드 */
-        .absent-info-box {
-            background: rgba(30, 41, 59, 0.5);
-            border-radius: 0.8rem;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            display: flex;
-            align-items: stretch;
-            min-height: 4.5rem;
-            overflow: hidden;
-        }
-
-        .absent-title-side {
-            background: rgba(239, 68, 68, 0.15);
-            border-right: 1px solid rgba(239, 68, 68, 0.25);
-            width: 32%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 0.5rem;
-            flex-shrink: 0;
-        }
-
-        .absent-content-side {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            padding: 0.5rem 1rem;
-            overflow: hidden;
-        }
-
-        /* Right Column Layout (시간표 & 시계 완벽 크기 보존) */
-        .right-column {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            min-height: 0;
-        }
-
-        .schedule-card {
-            background: rgba(30, 41, 59, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 1.5rem;
-            padding: 1.2rem;
-            flex: 1.4; /* 전체 비중 고정 (절대 늘어나지 않음) */
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-        }
-
-        .schedule-title {
-            text-align: center;
-            font-weight: 900;
-            color: #ffffff;
-            font-size: 1.7rem; 
-            letter-spacing: 1.5rem; 
-            margin-bottom: 0.8rem;
-            text-indent: 1.5rem; /* 중앙 정렬용 여백 보정 */
-            background: linear-gradient(to right, transparent, rgba(59, 130, 246, 0.2), transparent);
-            padding: 0.3rem 0;
-            border-radius: 1rem;
-            flex-shrink: 0;
-        }
-
-        .table-container {
-            flex: 1;
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 1rem;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-        }
-
-        table { width: 100%; height: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
-        thead { flex-shrink: 0; background: rgba(15, 23, 42, 0.5); }
-        th { color: #94a3b8; font-size: 1.4rem; padding: 10px; border-bottom: 2px solid #334155; font-weight: 900; }
-        tbody { display: table-row-group; }
-        td { text-align: center; color: #ffffff; vertical-align: middle; border-bottom: 1px solid rgba(255, 255, 255, 0.03); overflow: hidden; }
-        
-        .active-row td {
-            background: rgba(59, 130, 246, 0.25) !important;
-            border-top: 2px solid #3b82f6;
-            border-bottom: 2px solid #3b82f6;
-        }
-        .active-row td:first-child { border-left: 2px solid #3b82f6; border-top-left-radius: 0.75rem; border-bottom-left-radius: 0.75rem; }
-        .active-row td:last-child { border-right: 2px solid #3b82f6; border-top-right-radius: 0.75rem; border-bottom-right-radius: 0.75rem; }
-        .active-row .td-subject { color: #fbbf24 !important; text-shadow: 0 0 15px rgba(251, 191, 36, 0.6); }
-
-        .td-label { font-weight: 900; color: #ffffff; }
-        .td-subject { font-weight: 900; color: #60a5fa; letter-spacing: -1px; }
-        .td-time { font-family: 'JetBrains Mono', monospace; font-weight: 900; color: #ffffff; letter-spacing: -1px; }
-
-        /* Clock Area (원본의 웅장한 크기 비율 고정) */
-        .clock-area {
-            flex: 1; /* 시계 비중을 단단하게 고정 */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 3rem;
-            min-height: 0;
-        }
-
-        .digital-clock-container {
-            background: rgba(15, 23, 42, 0.8);
-            border: 2px solid #1e293b;
-            padding: 2.5rem 2rem;
-            border-radius: 2.5rem;
-            text-align: center;
-            min-width: 400px;
-        }
-
-        #digitalTime {
-            font-size: 6.5rem;
+        .font-mono-clock {
             font-family: 'JetBrains Mono', monospace;
-            font-weight: 900;
-            color: #fbbf24; 
-            letter-spacing: -4px;
-            line-height: 1;
-            text-shadow: 0 0 40px rgba(251, 191, 36, 0.4);
+            font-variant-numeric: tabular-nums;
         }
-
-        .clock-container {
-            position: relative;
-            width: min(35vh, 380px); 
-            aspect-ratio: 1 / 1;
-            border: 8px solid #1e293b;
-            border-radius: 50%;
-            background: #020617;
+        /* 진행 중인 교시 네온 강조 효과 */
+        .active-period-box {
+            background: linear-gradient(90deg, rgba(30, 58, 138, 0.7) 0%, rgba(23, 37, 84, 0.9) 50%, rgba(30, 58, 138, 0.7) 100%);
+            border: 2px solid #3b82f6;
+            box-shadow: 0 0 22px rgba(59, 130, 246, 0.35), inset 0 0 12px rgba(59, 130, 246, 0.2);
         }
-
-        .clock-face { position: relative; width: 100%; height: 100%; }
-        .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom; z-index: 10; }
-        .hour-hand { width: 7px; height: 28%; background: #ffffff; margin-left: -3.5px; border-radius: 4px; }
-        .min-hand { width: 4px; height: 40%; background: #ffffff; opacity: 0.8; margin-left: -2px; border-radius: 4px; }
-        .sec-hand { width: 2px; height: 45%; background: #ef4444; margin-left: -1px; }
-        .center-dot { position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; background: #ef4444; border-radius: 50%; transform: translate(-50%, -50%); z-index: 20; border: 2px solid #020617; }
-
-        .tick { position: absolute; width: 2px; height: 10px; background: #334155; top: 6px; left: 50%; }
-        .tick-major { width: 3px; height: 16px; background: #ffffff; opacity: 0.5; }
-        .clock-number { position: absolute; width: 100%; height: 100%; text-align: center; font-size: 1.5rem; font-weight: 400; color: #ffffff; padding: 20px; }
-
-        .notice-item { display: flex; align-items: flex-start; margin-bottom: 0.6rem; }
-        .notice-dot { color: #3b82f6; margin-right: 10px; margin-top: 6px; font-size: 0.8rem; }
-
-        /* Modal Settings */
-        #settingsModal {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.9); z-index: 100; align-items: center; justify-content: center; backdrop-filter: blur(10px);
+        .neon-text-yellow {
+            color: #fbbf24;
+            text-shadow: 0 0 14px rgba(251, 191, 36, 0.55);
         }
-        .modal-content { background: #ffffff; color: #1e293b; padding: 2rem; border-radius: 2rem; width: 800px; max-height: 90vh; overflow-y: auto; }
-        .input-group label { display: block; font-size: 0.8rem; font-weight: 700; color: #64748b; margin-bottom: 4px; }
-        .input-group input, .input-group textarea { width: 100%; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; margin-bottom: 12px; color: #1e293b; }
-
-        .floating-btns { position: fixed; bottom: 1.5rem; right: 1.5rem; display: flex; gap: 0.8rem; z-index: 50; align-items: flex-end; }
-        .floating-btn { width: 3.5rem; height: 3.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 10px 25px rgba(0,0,0,0.3); transition: all 0.2s; border: none; cursor: pointer; }
-        .floating-btn:hover { transform: translateY(-3px); }
-        .btn-settings { background-color: #4b5563; }
-        .btn-fullscreen { background-color: #2563eb; }
-
-        /* Signature */
-        .signature {
-            position: absolute;
-            bottom: 1.2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.75rem;
-            color: rgba(255, 255, 255, 0.45);
-            letter-spacing: 2px;
-            font-weight: 400;
-            pointer-events: none;
-            white-space: nowrap;
-            text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+        .neon-clock-yellow {
+            color: #f59e0b;
+            text-shadow: 0 0 24px rgba(245, 158, 11, 0.45);
         }
-
-        #displayNotices::-webkit-scrollbar { width: 6px; }
-        #displayNotices::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.3); border-radius: 10px; }
+        /* 종료된 교시 흐림(Dim) 처리 */
+        .completed-period {
+            opacity: 0.42;
+            filter: grayscale(40%);
+            transition: all 0.3s ease;
+        }
+        /* 종료 5분 전 긴급 강조 애니메이션 */
+        @keyframes urgentPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.72; transform: scale(1.03); }
+        }
+        .urgent-blink {
+            animation: urgentPulse 1.2s infinite ease-in-out;
+        }
+        /* 커스텀 스크롤바 (모달 및 유의사항 내부용) */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
     </style>
 </head>
-<body>
+<body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col justify-between p-3 sm:p-4 lg:p-5">
 
-    <header>
-        <div class="header-titles">
-            <div id="displayTitleLeft">순천승주중학교</div>
-            <div id="displayTitleRight">2026학년도 제1학기 2차고사</div>
+    <!-- 상단 헤더 영역 -->
+    <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-2.5 border-b border-slate-800/80 shrink-0">
+        <div class="flex items-center gap-3 flex-wrap">
+            <h1 id="header-school-exam" class="text-3xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight text-white">
+                순천승주중학교 &nbsp;2026학년도 제2학기 2차고사
+            </h1>
         </div>
-        <!-- 우측 상단 격려 메시지 영역 -->
-        <div id="displaySubtitle">침착하게 평소의 실력을 발휘하세요.</div>
+        <!-- 상태별 자동 변경 응원/안내 문구 (깜박이는 점 제거) -->
+        <div id="encouragement-box" class="flex items-center bg-slate-900/90 border border-slate-700/70 px-5 py-1.5 rounded-full shadow-inner transition-colors duration-300">
+            <p id="encouragement-text" class="text-sm sm:text-base lg:text-lg font-bold text-slate-200">
+                노력은 배신하지 않습니다. 끝까지 힘내세요!
+            </p>
+        </div>
     </header>
 
-    <div class="dashboard-grid">
-        <div class="left-column">
-            <section class="notice-section">
-                <div class="date-box">
-                    <p id="digitalDate" class="text-3xl font-black text-white tracking-tight"></p>
-                </div>
-                <h2 class="text-2xl font-black mb-4 flex items-center justify-center text-white border-b border-white/10 pb-4">
-                    <i class="fas fa-file-signature mr-3 text-blue-400"></i> 유의사항
-                </h2>
-                <div id="displayNotices"></div>
-            </section>
+    <!-- 메인 콘텐츠 그리드 (좌측 5 : 우측 7 비율) -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 py-3 min-h-0">
+        
+        <!-- 좌측 컬럼 (날짜 + 유의사항 + 고사실/인원현황) : 5/12 비중 -->
+        <section class="lg:col-span-5 flex flex-col gap-3.5 min-h-0">
             
-            <div class="status-column">
-                <div class="status-card"><span class="status-label">재적</span><span id="displayTotal" class="status-value">0</span></div>
-                <div class="status-card"><span class="status-label">응시</span><span id="displayPresent" class="status-value">0</span></div>
-                <div class="status-card"><span class="status-label text-red-400">결시</span><span id="displayAbsent" class="status-value text-red-500">0</span></div>
+            <!-- 상단 카드: 날짜 및 유의사항 -->
+            <div class="flex-1 bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col shadow-xl min-h-0">
+                <!-- 날짜 배너 -->
+                <div class="bg-[#172554]/80 border border-blue-900/70 rounded-xl py-2.5 px-4 text-center mb-3 shadow-inner shrink-0">
+                    <span id="exam-date-display" class="text-xl sm:text-2xl lg:text-[1.6rem] font-extrabold text-white tracking-wide">
+                        2026년 11월 16일 (월)
+                    </span>
+                </div>
+
+                <!-- 유의사항 소제목 -->
+                <div class="flex items-center justify-center gap-2 pb-2.5 mb-3 border-b border-slate-800 shrink-0">
+                    <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-100 tracking-wider">유의사항</h2>
+                </div>
+
+                <!-- 유의사항 리스트 -->
+                <ul id="notices-list" class="flex-1 flex flex-col justify-center gap-3 overflow-y-auto pr-1 text-lg sm:text-xl lg:text-[1.3rem] leading-snug break-keep">
+                    <!-- JS로 렌더링됨 -->
+                </ul>
+            </div>
+
+            <!-- 하단 카드: 학년·반 표시 및 인원 현황 -->
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl shrink-0 flex flex-col gap-3">
+                <!-- 고사실 정보 (학년·반 표시 바) -->
+                <div class="flex items-center justify-between bg-gradient-to-r from-blue-950/90 to-slate-900 border border-blue-800/50 rounded-xl px-5 py-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                        <span class="text-base sm:text-lg font-bold text-blue-300">고사실 정보</span>
+                    </div>
+                    <span id="class-info-display" class="text-2xl sm:text-3xl font-black text-white tracking-wider">
+                        1학년 3반
+                    </span>
+                </div>
+
+                <!-- 재적 / 응시 / 결시 현황판 -->
+                <div class="grid grid-cols-1 divide-y divide-slate-800/80 bg-[#0f172a] rounded-xl border border-slate-800/90 overflow-hidden">
+                    <div class="flex justify-between items-center px-5 py-2">
+                        <span class="text-lg sm:text-xl font-bold text-slate-300">재적</span>
+                        <span id="total-students-display" class="text-2xl sm:text-3xl font-black font-mono-clock text-white">28</span>
+                    </div>
+                    <div class="flex justify-between items-center px-5 py-2">
+                        <span class="text-lg sm:text-xl font-bold text-slate-300">응시</span>
+                        <span id="present-students-display" class="text-2xl sm:text-3xl font-black font-mono-clock text-white">28</span>
+                    </div>
+                    <div class="flex justify-between items-center px-5 py-2">
+                        <span class="text-lg sm:text-xl font-bold text-red-400">결시</span>
+                        <span id="absent-students-display" class="text-2xl sm:text-3xl font-black font-mono-clock text-red-500">0</span>
+                    </div>
+                </div>
+
+                <!-- 결시 명단 바 -->
+                <div class="flex items-center rounded-xl overflow-hidden border border-slate-800 bg-[#0f172a]">
+                    <div class="bg-red-950/70 border-r border-red-900/50 px-5 py-2.5 flex items-center gap-2 shrink-0">
+                        <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6"></path>
+                        </svg>
+                        <span class="text-base sm:text-lg font-bold text-red-300">결시 명단</span>
+                    </div>
+                    <div id="absent-names-display" class="px-5 py-2 text-lg sm:text-xl font-bold text-slate-200 truncate">
+                        결시 없음
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 우측 컬럼 (시간표 테이블 + 디지털 시계/남은시간 + 아날로그 시계) : 7/12 비중 -->
+        <section class="lg:col-span-7 flex flex-col justify-between gap-3.5 min-h-0">
+            
+            <!-- 상단: 시간표 카드 -->
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col shadow-xl shrink-0">
+                <!-- 시간표 타이틀 바 -->
+                <div class="bg-slate-800/70 border border-slate-700/60 rounded-xl py-1.5 text-center mb-2 shrink-0">
+                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-[0.5em] text-slate-100 pl-[0.5em]">
+                        시간표
+                    </h2>
+                </div>
+
+                <!-- 테이블 컬럼 헤더 -->
+                <div class="grid grid-cols-12 text-center py-1.5 px-3 bg-slate-900/90 rounded-lg text-sm sm:text-base font-bold text-slate-400 mb-1.5 shrink-0">
+                    <div class="col-span-3">교시</div>
+                    <div class="col-span-4">과목</div>
+                    <div class="col-span-5">시험시간</div>
+                </div>
+
+                <!-- 교시 리스트 컨테이너 -->
+                <div id="timetable-list" class="flex flex-col gap-1.5">
+                    <!-- JS로 동적 렌더링 -->
+                </div>
+            </div>
+
+            <!-- 하단: 디지털 시계(남은 시간 포함) & 아날로그 시계 영역 -->
+            <div class="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-stretch min-h-[270px]">
                 
-                <!-- 구조화된 좌우 분할형 결시자 정보 컨테이너 -->
-                <div class="absent-info-box">
-                    <div class="absent-title-side">
-                        <i class="fas fa-user-slash text-red-400 text-lg mb-0.5"></i>
-                        <span class="text-xs font-black text-red-300 tracking-wider">결시 명단</span>
-                    </div>
-                    <div class="absent-content-side">
-                        <p id="displayAbsentInfo" class="text-xl font-black text-white truncate">-</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+                <!-- 디지털 시계 및 남은 시간 박스 (7/12) -->
+                <div class="sm:col-span-7 bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-between shadow-xl h-full">
+                    <div class="flex-1 flex flex-col items-center justify-center w-full">
+                        <!-- 현재 시각 (디지털) -->
+                        <div class="bg-[#0b1120]/80 border border-slate-800/90 rounded-2xl px-6 py-3 sm:px-8 sm:py-4 shadow-inner">
+                            <div id="digital-clock" class="font-mono-clock text-6xl sm:text-7xl xl:text-[5.8rem] font-extrabold neon-clock-yellow tracking-wider leading-none">
+                                10:26:32
+                            </div>
+                        </div>
 
-        <div class="right-column">
-            <div class="schedule-card">
-                <div class="schedule-title">시 간 표</div>
-                <div class="table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th style="width: 20%;">교시</th>
-                                <th style="width: 45%;">과목</th>
-                                <th style="width: 35%;">시험시간</th>
-                            </tr>
-                        </thead>
-                        <tbody id="displaySchedule"></tbody>
-                    </table>
-                </div>
-            </div>
+                        <!-- 남은 시간 표시 영역 -->
+                        <div id="remaining-time-container" class="mt-3.5 flex items-center gap-3 px-5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/70">
+                            <span id="remaining-label" class="text-sm sm:text-base font-bold text-slate-400">2교시 종료까지</span>
+                            <span id="remaining-time" class="font-mono-clock text-lg sm:text-xl font-extrabold text-sky-300">
+                                13분 28초 남음
+                            </span>
+                        </div>
+                    </div>
 
-            <div class="clock-area">
-                <div class="digital-clock-container"><div id="digitalTime">00:00:00</div></div>
-                <div class="clock-container">
-                    <div class="clock-face" id="clockFace">
-                        <div class="center-dot"></div>
-                        <div class="hand hour-hand" id="hourHand"></div>
-                        <div class="hand min-hand" id="minHand"></div>
-                        <div class="hand sec-hand" id="secHand"></div>
+                    <!-- 전자시계 아래 제작자 표기 -->
+                    <div class="pt-1.5 text-xs sm:text-sm font-mono-clock text-slate-500/90 tracking-wide">
+                        Built &amp; Authored by Beckslee
                     </div>
                 </div>
+
+                <!-- 아날로그 시계 박스 (5/12) -->
+                <div class="sm:col-span-5 bg-[#111827] border border-slate-800 rounded-2xl p-2 flex items-center justify-center shadow-xl h-full">
+                    <canvas id="analog-clock" width="330" height="330" class="max-w-full max-h-full h-auto"></canvas>
+                </div>
+
             </div>
+        </section>
+    </main>
+
+    <!-- 하단 푸터 및 컨트롤 버튼 -->
+    <footer class="flex justify-between items-center pt-1 text-xs text-slate-500 shrink-0">
+        <div class="flex items-center gap-2">
+            <span id="sim-indicator" class="hidden bg-amber-900/80 text-amber-300 border border-amber-700 px-2.5 py-1 rounded font-bold">
+                ⏱️ 가상 시간 시뮬레이션 작동 중
+            </span>
         </div>
+        <div class="flex items-center gap-2.5">
+            <!-- 전체화면 버튼 -->
+            <button id="btn-fullscreen" title="전체화면 전환" class="p-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-lg transition transform active:scale-95">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                </svg>
+            </button>
+            <!-- 설정 모달 열기 버튼 -->
+            <button id="btn-settings" title="시험시간표 및 화면 설정" class="p-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 shadow-lg transition transform active:scale-95">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- 커스텀 알림 토스트 -->
+    <div id="toast-msg" class="fixed top-6 left-1/2 -translate-x-1/2 bg-blue-600 text-white px-6 py-3 rounded-xl shadow-2xl font-bold text-sm opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        설정이 저장되었습니다.
     </div>
 
-    <!-- Signature Part -->
-    <div class="signature">Built & Authored by Beckslee</div>
-
-    <div class="floating-btns">
-        <button onclick="toggleFullScreen()" class="floating-btn btn-fullscreen" title="전체화면">
-            <i class="fas fa-expand-alt text-xl"></i>
-        </button>
-        <button onclick="openSettings()" class="floating-btn btn-settings" title="설정">
-            <i class="fas fa-cog text-xl"></i>
-        </button>
-    </div>
-
-    <div id="settingsModal">
-        <div class="modal-content">
-            <div class="flex justify-between items-center mb-4 border-b pb-2">
-                <h2 class="text-xl font-black text-slate-800">지필평가 시스템 설정</h2>
-                <button onclick="closeSettings()" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times"></i></button>
+    <!-- 설정 모달 창 -->
+    <div id="settings-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-40">
+        <div class="bg-[#1e293b] border border-slate-700 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            
+            <!-- 모달 헤더 -->
+            <div class="flex justify-between items-center px-6 py-4 bg-slate-900 border-b border-slate-700">
+                <h3 class="text-xl font-black text-white flex items-center gap-2">
+                    <span>⚙️ 시험시간표 및 고사실 환경 설정</span>
+                </h3>
+                <button id="btn-close-modal" class="text-slate-400 hover:text-white p-1">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
             </div>
-            <div class="grid grid-cols-2 gap-3">
-                <div class="input-group"><label>학교명</label><input type="text" id="setSchoolName"></div>
-                <div class="input-group"><label>시험 정보</label><input type="text" id="setExamInfo"></div>
-                <div class="input-group"><label>재적 인원 (명)</label><input type="number" id="setTotal"></div>
-                <div class="input-group"><label>결시 인원 (명)</label><input type="number" id="setAbsentCount"></div>
-                <div class="input-group col-span-2"><label>결시생 명단</label><input type="text" id="setAbsentInfo"></div>
-                <div class="input-group col-span-2"><label>유의사항 (줄바꿈 구분)</label><textarea id="setNotices" rows="4"></textarea></div>
-                <div class="col-span-2 bg-slate-50 p-4 rounded-xl border border-slate-200">
-                    <p class="font-bold text-sm mb-2 text-slate-600">시간표 관리 (포맷: 교시 | 과목 | 시작-종료)</p>
-                    <div id="scheduleInputs" class="space-y-2"></div>
-                    <button onclick="addScheduleRow()" class="mt-3 text-xs bg-slate-200 hover:bg-slate-300 px-3 py-1.5 rounded-lg transition-colors font-bold">+ 새 교시 추가</button>
+
+            <!-- 모달 바디 -->
+            <div class="p-6 overflow-y-auto space-y-6 text-sm text-slate-200">
+                
+                <!-- 1. 기본 정보 및 고사실/인원 설정 -->
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/70 space-y-4">
+                    <h4 class="font-bold text-blue-400 text-base">1. 학교 · 고사실 및 인원 현황</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-slate-400 mb-1">학교 및 시험명</label>
+                            <input type="text" id="input-title" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">시험 일자</label>
+                            <input type="text" id="input-date" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">학년 · 반 (고사실)</label>
+                            <input type="text" id="input-class-info" placeholder="예: 1학년 3반" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white focus:border-blue-500 outline-none">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-slate-400 mb-1">재적 인원</label>
+                            <input type="number" id="input-total" min="0" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-slate-400 mb-1">결시 인원</label>
+                            <input type="number" id="input-absent" min="0" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-slate-400 mb-1">결시자 명단 (없으면 비워둠)</label>
+                            <input type="text" id="input-absent-names" placeholder="예: 3번 김철수, 15번 이영희" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white">
+                        </div>
+                    </div>
                 </div>
+
+                <!-- 2. 시계 표시 및 자동 응원 문구 설정 -->
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/70 space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <h4 class="font-bold text-blue-400 text-base">2. 시계 옵션 및 상황별 자동 안내 문구</h4>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <!-- 문구 랜덤 표시 체크박스 -->
+                            <label class="flex items-center gap-2 cursor-pointer bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-600 hover:border-blue-500 transition">
+                                <input type="checkbox" id="input-random-msg" class="w-4 h-4 accent-blue-500 rounded">
+                                <span class="font-bold text-amber-300 text-xs sm:text-sm">상황별 추천 문구 랜덤 표시</span>
+                            </label>
+                            <!-- 초 단위 숨기기 토글 -->
+                            <label class="flex items-center gap-2 cursor-pointer bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-600 hover:border-blue-500 transition">
+                                <input type="checkbox" id="input-hide-seconds" class="w-4 h-4 accent-blue-500 rounded">
+                                <span class="font-bold text-slate-200 text-xs sm:text-sm">디지털 시계 '초' 숨기기</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="msg-presets-wrapper" class="grid grid-cols-1 gap-3.5 transition-opacity">
+                        <!-- 시험 시작 전 / 쉬는 시간 -->
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap justify-between items-center gap-2">
+                                <label class="text-slate-300 font-bold text-xs sm:text-sm">① 시험 시작 전 / 쉬는 시간 문구</label>
+                                <select id="select-preset-before" class="bg-slate-800 border border-slate-600 rounded-lg px-2.5 py-1 text-xs text-blue-300 font-semibold outline-none">
+                                    <option value="">-- 추천 문구 선택 --</option>
+                                </select>
+                            </div>
+                            <input type="text" id="input-msg-before" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white">
+                        </div>
+
+                        <!-- 시험 진행 중 -->
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap justify-between items-center gap-2">
+                                <label class="text-slate-300 font-bold text-xs sm:text-sm">② 시험 진행 중 문구</label>
+                                <select id="select-preset-during" class="bg-slate-800 border border-slate-600 rounded-lg px-2.5 py-1 text-xs text-amber-300 font-semibold outline-none">
+                                    <option value="">-- 추천 문구 선택 --</option>
+                                </select>
+                            </div>
+                            <input type="text" id="input-msg-during" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white">
+                        </div>
+
+                        <!-- 모든 시험 종료 후 -->
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap justify-between items-center gap-2">
+                                <label class="text-slate-300 font-bold text-xs sm:text-sm">③ 모든 시험 종료 후 문구</label>
+                                <select id="select-preset-after" class="bg-slate-800 border border-slate-600 rounded-lg px-2.5 py-1 text-xs text-emerald-300 font-semibold outline-none">
+                                    <option value="">-- 추천 문구 선택 --</option>
+                                </select>
+                            </div>
+                            <input type="text" id="input-msg-after" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. 유의사항 및 글자색 지정 -->
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/70 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold text-blue-400 text-base">3. 유의사항 편집 (항목별 글자색 지정 가능)</h4>
+                        <button type="button" id="btn-add-notice" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-1 rounded-lg text-xs font-bold">+ 항목 추가</button>
+                    </div>
+                    <div id="notices-editor-list" class="space-y-2">
+                        <!-- JS로 동적 생성 -->
+                    </div>
+                </div>
+
+                <!-- 4. 시험 시간표 편집 -->
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/70 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold text-blue-400 text-base">4. 교시별 시험시간표 설정</h4>
+                        <button type="button" id="btn-add-period" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-1 rounded-lg text-xs font-bold">+ 교시 추가</button>
+                    </div>
+                    <div id="periods-editor-list" class="space-y-2">
+                        <!-- JS로 동적 생성 -->
+                    </div>
+                </div>
+
+                <!-- 5. 테스트용 가상 시간 시뮬레이터 -->
+                <div class="bg-amber-950/30 p-4 rounded-xl border border-amber-800/50 space-y-3">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <div>
+                            <h4 class="font-bold text-amber-400 text-base">⏱️ 동작 테스트 (가상 시간 설정)</h4>
+                            <p class="text-xs text-slate-400">종료 10분 전(주황), 5분 전(빨강), 종료된 교시 흐림 처리 등을 미리 테스트할 수 있습니다.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="time" id="input-sim-time" step="1" value="10:26:32" class="bg-slate-800 border border-slate-600 rounded-lg px-3 py-1.5 text-white font-mono-clock">
+                            <button type="button" id="btn-apply-sim" class="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold">가상시간 적용</button>
+                            <button type="button" id="btn-reset-real-time" class="bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-1.5 rounded-lg text-xs font-bold">현재 실제시각 복귀</button>
+                        </div>
+                    </div>
+                </div>
+
             </div>
-            <div class="flex gap-2 mt-6">
-                <button onclick="applySettings()" class="flex-1 bg-blue-600 text-white font-black py-4 rounded-xl hover:bg-blue-700 transition-shadow shadow-lg shadow-blue-500/20">설정 저장 및 적용</button>
-                <button onclick="closeSettings()" class="flex-1 bg-slate-100 text-slate-700 font-bold py-4 rounded-xl hover:bg-slate-200 transition-colors">닫기</button>
+
+            <!-- 모달 푸터 -->
+            <div class="px-6 py-4 bg-slate-900 border-t border-slate-700 flex justify-between items-center">
+                <button type="button" id="btn-reset-default" class="text-xs text-red-400 hover:text-red-300 underline">기본값으로 초기화</button>
+                <div class="flex gap-3">
+                    <button type="button" id="btn-cancel-modal" class="px-5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold">취소</button>
+                    <button type="button" id="btn-save-settings" class="px-6 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg">저장 및 적용</button>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
-        // 랜덤으로 가져올 격려 문구 배열
-        const subtitleTemplates = [
-            "침착하게 평소의 실력을 발휘하세요.",
-            "노력은 배신하지 않습니다. 끝까지 힘내세요!",
-            "차분한 마음으로 문제를 꼼꼼하게 읽고 푸세요."
-        ];
-
-        // 랜덤 문구 선택 함수
-        function getRandomSubtitle() {
-            const randomIndex = Math.floor(Math.random() * subtitleTemplates.length);
-            return subtitleTemplates[randomIndex];
-        }
-
-        const defaultData = {
-            schoolName: "순천승주중학교",
-            examInfo: "2026학년도 제1학기 2차고사",
-            subtitle: getRandomSubtitle(), // 최초 실행 시 랜덤으로 설정
-            total: 28, 
-            absentCount: 0, 
-            absentInfo: "결시 없음",
-            notices: [
-                "모든 전자기기는 전원을 끄고 가방에 넣어 제출하세요.",
-                "책상 위에는 컴퓨터용 사인펜, 필기구만 가능합니다.",
-                "서답형 답안은 검은색 볼펜을 사용하여 작성하세요.",
-                "종료 10분 전에는 OMR 답안지 교체가 불가능합니다.",
-                "부정행위 적발 시 학칙에 의거 엄중 처벌됩니다.",
-                "질문이 있는 경우 조용히 손을 들어 의사를 표시하세요."
+        // 상황별 추천 응원/안내 문구 프리셋 (각 4개씩)
+        const MESSAGE_PRESETS = {
+            before: [
+                "시험 시작 전입니다. 책상 위 필기구를 정돈하고 마음을 가다듬으세요.",
+                "노력은 배신하지 않습니다. 차분한 마음으로 실력을 발휘하세요!",
+                "모든 전자기기는 전원을 끄고 제출했는지 다시 한번 확인해 주세요.",
+                "깊게 호흡하고 마음을 편안히 하세요. 여러분의 최선을 응원합니다!"
             ],
-            schedule: [
-                { label: "1교시", start: "09:00", end: "09:45", subject: "국어" },
-                { label: "2교시", start: "09:55", end: "10:40", subject: "수학" },
-                { label: "3교시", start: "10:50", end: "11:35", subject: "영어" },
-                { label: "4교시", start: "11:45", end: "12:30", subject: "과학" }
+            during: [
+                "시험이 진행 중입니다. 수험번호와 OMR 마킹을 다시 한번 확인하세요!",
+                "노력은 배신하지 않습니다. 끝까지 포기하지 말고 힘내세요!",
+                "문제를 끝까지 꼼꼼하게 읽고 실수 없이 답안을 작성하세요.",
+                "시간 배분에 유의하며 마지막 한 문제까지 집중해 주세요!"
+            ],
+            after: [
+                "모든 시험이 종료되었습니다. 수고 많으셨습니다!",
+                "감독관의 지시가 있을 때까지 자리에 조용히 앉아 대기해 주세요.",
+                "오늘 하루 정말 고생 많았습니다. 끝까지 질서를 지켜주세요!",
+                "답안지와 문제지 제출이 완료될 때까지 정숙을 유지해 주세요."
             ]
         };
 
-        let stored = localStorage.getItem('examBoardV22_Beckslee');
-        let appData = stored ? JSON.parse(stored) : defaultData;
-        const alertedSessions = new Set();
+        // 기본 설정 데이터
+        const DEFAULT_CONFIG = {
+            title: "순천승주중학교  2026학년도 제2학기 2차고사",
+            date: "2026년 11월 16일 (월)",
+            classInfo: "1학년 3반",
+            totalStudents: 28,
+            absentStudents: 0,
+            absentNames: "",
+            hideSeconds: false,
+            randomMessage: false,
+            msgBefore: MESSAGE_PRESETS.before[0],
+            msgDuring: MESSAGE_PRESETS.during[1],
+            msgAfter: MESSAGE_PRESETS.after[0],
+            notices: [
+                { text: "모든 전자기기는 전원을 끄고 가방에 넣어 제출하세요.", color: "#f8fafc" },
+                { text: "책상 위에는 컴퓨터용 사인펜, 필기구만 가능합니다.", color: "#f8fafc" },
+                { text: "서답형 답안은 검은색 볼펜을 사용하여 작성하세요.", color: "#3b82f6" },
+                { text: "종료 10분 전에는 OMR 답안지 교체가 불가능합니다.", color: "#f59e0b" },
+                { text: "부정행위 적발 시 학칙에 의거 엄중 처벌됩니다.", color: "#ef4444" },
+                { text: "질문이 있는 경우 조용히 손을 들어 의사를 표시하세요.", color: "#f8fafc" }
+            ],
+            periods: [
+                { name: "1교시", subject: "국어", start: "09:00", end: "09:45" },
+                { name: "2교시", subject: "수학", start: "09:55", end: "10:40" },
+                { name: "3교시", subject: "영어", start: "10:50", end: "11:35" },
+                { name: "4교시", subject: "과학", start: "11:45", end: "12:30" }
+            ]
+        };
 
-        function toggleFullScreen() {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen();
-            } else {
-                if (document.exitFullscreen) document.exitFullscreen();
+        // 상태 관리 변수
+        let savedConfig = JSON.parse(localStorage.getItem('examBoardConfig_v4'));
+        if (!savedConfig) {
+            const oldConfig = JSON.parse(localStorage.getItem('examBoardConfig_v3'));
+            if (oldConfig && Array.isArray(oldConfig.notices)) {
+                oldConfig.notices = oldConfig.notices.map(n => {
+                    if (n.color === '#93c5fd') return { ...n, color: '#3b82f6' };
+                    if (n.color === '#fca5a5') return { ...n, color: '#ef4444' };
+                    if (n.color === '#fcd34d') return { ...n, color: '#f59e0b' };
+                    return n;
+                });
+                savedConfig = oldConfig;
             }
         }
+        let config = savedConfig || JSON.parse(JSON.stringify(DEFAULT_CONFIG));
 
-        function createClockNumbers() {
-            const face = document.getElementById('clockFace');
-            if (!face) return;
-            face.querySelectorAll('.clock-number, .tick').forEach(el => el.remove());
-            const rect = face.getBoundingClientRect();
-            const size = rect.width || Math.min(window.innerHeight * 0.35, 380);
-            
-            for (let i = 0; i < 60; i++) {
-                const tick = document.createElement('div');
-                tick.className = 'tick' + (i % 5 === 0 ? ' tick-major' : '');
-                tick.style.transform = `translateX(-50%) rotate(${i * 6}deg)`;
-                tick.style.transformOrigin = `50% ${size / 2 - 4}px`;
-                face.appendChild(tick);
+        let simOffsetMs = null;
+        let currentPhaseState = null;
+        let currentRandomText = "";
+
+        // 현재 시각 가져오기 (가상 시간 시뮬레이션 지원)
+        function getCurrentTime() {
+            if (simOffsetMs !== null) {
+                return new Date(Date.now() + simOffsetMs);
             }
-            
-            for (let i = 1; i <= 12; i++) {
-                const num = document.createElement('div');
-                num.className = 'clock-number';
-                num.style.transform = `rotate(${i * 30}deg)`;
-                const span = document.createElement('span');
-                span.innerText = i;
-                span.style.display = 'inline-block';
-                span.style.transform = `rotate(-${i * 30}deg)`;
-                num.appendChild(span);
-                face.appendChild(num);
-            }
+            return new Date();
         }
 
-        function updateTime() {
-            const now = new Date();
-            const s = now.getSeconds(), m = now.getMinutes(), h = now.getHours();
-            
-            document.getElementById('secHand').style.transform = `translateX(-50%) rotate(${(s/60)*360}deg)`;
-            document.getElementById('minHand').style.transform = `translateX(-50%) rotate(${(m/60)*360 + (s/60)*6}deg)`;
-            document.getElementById('hourHand').style.transform = `translateX(-50%) rotate(${(h/12)*360 + (m/60)*30}deg)`;
-            
-            document.getElementById('digitalTime').innerText = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-            document.getElementById('digitalDate').innerText = `${now.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })} (${now.toLocaleDateString('ko-KR', { weekday: 'short' })})`;
-            
-            checkCurrentSchedule(h, m, s);
-        }
+        // 정적 UI 요소 렌더링 (헤더, 날짜, 고사실, 인원, 유의사항)
+        function renderStaticUI() {
+            document.getElementById('header-school-exam').textContent = config.title;
+            document.getElementById('exam-date-display').textContent = config.date;
+            document.getElementById('class-info-display').textContent = config.classInfo || "고사실 미지정";
 
-        function checkCurrentSchedule(h, m, s) {
-            const nowSeconds = (h * 3600) + (m * 60) + s;
-            const rows = document.querySelectorAll('#displaySchedule tr');
-            
-            appData.schedule.forEach((session, i) => {
-                const [sh, sm] = session.start.split(':').map(Number);
-                const [eh, em] = session.end.split(':').map(Number);
-                const startSeconds = (sh * 3600) + (sm * 60);
-                const endSeconds = (eh * 3600) + (em * 60);
-                
-                if (nowSeconds >= startSeconds && nowSeconds <= endSeconds) {
-                    rows[i]?.classList.add('active-row');
-                } else {
-                    rows[i]?.classList.remove('active-row');
-                }
+            const total = parseInt(config.totalStudents) || 0;
+            const absent = parseInt(config.absentStudents) || 0;
+            const present = Math.max(0, total - absent);
 
-                // 종료 10분 전 TTS 안내 (자습/수업 예외처리 적용)
-                const alert10min = endSeconds - 600;
-                const ttsKey = `tts-10m-${session.label}`;
-                if (nowSeconds === alert10min && !alertedSessions.has(ttsKey)) {
-                    const isStudyOrLesson = session.subject.includes("자습") || session.subject.includes("수업");
-                    if (!isStudyOrLesson) {
-                        speakNotification("시험 종료 10분 전입니다.");
-                    }
-                    alertedSessions.add(ttsKey);
-                }
+            document.getElementById('total-students-display').textContent = total;
+            document.getElementById('present-students-display').textContent = present;
+            document.getElementById('absent-students-display').textContent = absent;
+            document.getElementById('absent-names-display').textContent =
+                (absent > 0 && config.absentNames.trim() !== "") ? config.absentNames : "결시 없음";
+
+            // 유의사항 렌더링
+            const noticesContainer = document.getElementById('notices-list');
+            noticesContainer.innerHTML = '';
+            config.notices.forEach(item => {
+                const li = document.createElement('li');
+                li.className = "flex items-start gap-3";
+                li.style.color = item.color || "#f8fafc";
+                li.innerHTML = `
+                    <span class="text-blue-400 font-black mt-0.5 shrink-0">•</span>
+                    <span class="font-bold tracking-tight">${escapeHtml(item.text)}</span>
+                `;
+                noticesContainer.appendChild(li);
             });
         }
 
-        function speakNotification(text) {
-            if ('speechSynthesis' in window) {
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'ko-KR';
-                utterance.rate = 1.0;
-                window.speechSynthesis.speak(utterance);
+        // 문자열 "HH:MM"을 오늘 날짜의 Date 객체로 변환
+        function parseTimeToday(timeStr, baseDate) {
+            const [h, m] = timeStr.split(':').map(Number);
+            const d = new Date(baseDate);
+            d.setHours(h, m, 0, 0);
+            return d;
+        }
+
+        // 초 단위를 포맷으로 변환
+        function formatRemainingSeconds(totalSec) {
+            if (totalSec < 0) totalSec = 0;
+            const hrs = Math.floor(totalSec / 3600);
+            const mins = Math.floor((totalSec % 3600) / 60);
+            const secs = totalSec % 60;
+            if (hrs > 0) {
+                return `${hrs}시간 ${String(mins).padStart(2, '0')}분 ${String(secs).padStart(2, '0')}초 남음`;
+            }
+            return `${String(mins).padStart(2, '0')}분 ${String(secs).padStart(2, '0')}초 남음`;
+        }
+
+        // 매초 실행되는 대시보드 상태 업데이트 함수
+        function updateDashboard() {
+            const now = getCurrentTime();
+
+            // 1. 디지털 시계 업데이트
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            const digitalClockEl = document.getElementById('digital-clock');
+            digitalClockEl.textContent = config.hideSeconds ? `${hh}:${mm}` : `${hh}:${mm}:${ss}`;
+
+            // 2. 아날로그 시계 그리기
+            drawAnalogClock(now);
+
+            // 3. 교시 상태 판별 및 시간표 렌더링
+            const timetableContainer = document.getElementById('timetable-list');
+            timetableContainer.innerHTML = '';
+
+            let activePeriod = null;
+            let nextPeriod = null;
+            let allCompleted = config.periods.length > 0;
+
+            config.periods.forEach((p) => {
+                const startDate = parseTimeToday(p.start, now);
+                const endDate = parseTimeToday(p.end, now);
+
+                let status = 'upcoming';
+                if (now >= startDate && now < endDate) {
+                    status = 'active';
+                    activePeriod = { ...p, startDate, endDate };
+                    allCompleted = false;
+                } else if (now >= endDate) {
+                    status = 'completed';
+                } else {
+                    status = 'upcoming';
+                    allCompleted = false;
+                    if (!nextPeriod) {
+                        nextPeriod = { ...p, startDate, endDate };
+                    }
+                }
+
+                // 교시 행(Row) 생성
+                const row = document.createElement('div');
+                if (status === 'active') {
+                    row.className = "active-period-box grid grid-cols-12 items-center text-center py-2.5 px-3 rounded-xl transition-all duration-300";
+                    row.innerHTML = `
+                        <div class="col-span-3 text-2xl sm:text-3xl xl:text-[2.1rem] font-extrabold text-white flex items-center justify-center gap-1.5">
+                            <span>${escapeHtml(p.name)}</span>
+                        </div>
+                        <div class="col-span-4 text-3xl sm:text-4xl xl:text-[2.65rem] font-black neon-text-yellow tracking-wide leading-tight">
+                            ${escapeHtml(p.subject)}
+                        </div>
+                        <div class="col-span-5 font-mono-clock text-2xl sm:text-3xl xl:text-[2.1rem] font-extrabold text-white tracking-tight">
+                            ${escapeHtml(p.start)} ~ ${escapeHtml(p.end)}
+                        </div>
+                    `;
+                } else if (status === 'completed') {
+                    row.className = "completed-period grid grid-cols-12 items-center text-center py-2.5 px-3 rounded-xl bg-slate-900/40 border border-slate-800/50";
+                    row.innerHTML = `
+                        <div class="col-span-3 text-2xl sm:text-3xl xl:text-[1.95rem] font-bold text-slate-400 flex items-center justify-center gap-1.5">
+                            <span>${escapeHtml(p.name)}</span>
+                            <span class="text-xs bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">종료</span>
+                        </div>
+                        <div class="col-span-4 text-3xl sm:text-4xl xl:text-[2.5rem] font-extrabold text-slate-400 leading-tight">
+                            ${escapeHtml(p.subject)}
+                        </div>
+                        <div class="col-span-5 font-mono-clock text-2xl sm:text-3xl xl:text-[1.95rem] font-bold text-slate-500 tracking-tight">
+                            ${escapeHtml(p.start)} ~ ${escapeHtml(p.end)}
+                        </div>
+                    `;
+                } else {
+                    row.className = "grid grid-cols-12 items-center text-center py-2.5 px-3 rounded-xl bg-[#0f172a]/90 border border-slate-800/90 transition-all";
+                    row.innerHTML = `
+                        <div class="col-span-3 text-2xl sm:text-3xl xl:text-[2.05rem] font-extrabold text-white">
+                            ${escapeHtml(p.name)}
+                        </div>
+                        <div class="col-span-4 text-3xl sm:text-4xl xl:text-[2.6rem] font-black text-[#3b82f6] leading-tight">
+                            ${escapeHtml(p.subject)}
+                        </div>
+                        <div class="col-span-5 font-mono-clock text-2xl sm:text-3xl xl:text-[2.05rem] font-extrabold text-white tracking-tight">
+                            ${escapeHtml(p.start)} ~ ${escapeHtml(p.end)}
+                        </div>
+                    `;
+                }
+                timetableContainer.appendChild(row);
+            });
+
+            // 4. 남은 시간 및 임박 강조 업데이트
+            const remContainer = document.getElementById('remaining-time-container');
+            const remLabel = document.getElementById('remaining-label');
+            const remTime = document.getElementById('remaining-time');
+
+            remTime.classList.remove('urgent-blink', 'text-sky-300', 'text-orange-400', 'text-red-500', 'text-emerald-400', 'text-slate-400');
+            remContainer.classList.remove('border-orange-500/70', 'bg-orange-950/30', 'border-red-500/80', 'bg-red-950/40', 'border-slate-700/70', 'bg-slate-900/90');
+
+            if (activePeriod) {
+                const diffSec = Math.ceil((activePeriod.endDate - now) / 1000);
+                remLabel.textContent = `${activePeriod.name} (${activePeriod.subject}) 종료까지`;
+                remTime.textContent = formatRemainingSeconds(diffSec);
+
+                if (diffSec <= 300) {
+                    remTime.classList.add('text-red-500', 'urgent-blink');
+                    remContainer.classList.add('border-red-500/80', 'bg-red-950/40');
+                } else if (diffSec <= 600) {
+                    remTime.classList.add('text-orange-400');
+                    remContainer.classList.add('border-orange-500/70', 'bg-orange-950/30');
+                } else {
+                    remTime.classList.add('text-sky-300');
+                    remContainer.classList.add('border-slate-700/70', 'bg-slate-900/90');
+                }
+            } else if (nextPeriod) {
+                const diffSec = Math.ceil((nextPeriod.startDate - now) / 1000);
+                remLabel.textContent = `${nextPeriod.name} (${nextPeriod.subject}) 시작까지`;
+                remTime.textContent = formatRemainingSeconds(diffSec);
+                remTime.classList.add('text-emerald-400');
+                remContainer.classList.add('border-slate-700/70', 'bg-slate-900/90');
+            } else {
+                remLabel.textContent = "모든 일정 완료";
+                remTime.textContent = "고생하셨습니다";
+                remTime.classList.add('text-slate-400');
+                remContainer.classList.add('border-slate-700/70', 'bg-slate-900/90');
+            }
+
+            // 5. 상단 우측 응원/안내 문구 및 종료 10분/5분 전 멘트 자동 전환
+            const encBoxEl = document.getElementById('encouragement-box');
+            const encTextEl = document.getElementById('encouragement-text');
+
+            encBoxEl.className = "flex items-center px-5 py-1.5 rounded-full shadow-inner transition-colors duration-300";
+            encTextEl.className = "text-sm sm:text-base lg:text-lg font-bold";
+
+            let activeRemainingSec = activePeriod ? Math.ceil((activePeriod.endDate - now) / 1000) : null;
+            
+            // 과목명에 수업, 자습, 자율학습, 자기주도학습 등이 포함되어 있는지 확인
+            const isSpecialStudyPeriod = activePeriod && /수업|자습|자율학습|자기주도학습/.test(activePeriod.subject);
+
+            if (activePeriod && activeRemainingSec <= 300 && !isSpecialStudyPeriod) {
+                encBoxEl.classList.add('bg-red-950/90', 'border', 'border-red-500');
+                encTextEl.classList.add('text-red-300');
+                encTextEl.textContent = "🚨 시험 종료 5분 전입니다. OMR 답안지 마킹을 마무리하세요!";
+            } else if (activePeriod && activeRemainingSec <= 600 && !isSpecialStudyPeriod) {
+                encBoxEl.classList.add('bg-orange-950/90', 'border', 'border-orange-500');
+                encTextEl.classList.add('text-orange-300');
+                encTextEl.textContent = "⚠️ 시험 종료 10분 전입니다. 지금부터 OMR 답안지 교체가 불가능합니다.";
+            } else if (isSpecialStudyPeriod) {
+                encBoxEl.classList.add('bg-slate-900/90', 'border', 'border-slate-700/70');
+                encTextEl.classList.add('text-blue-300');
+                encTextEl.textContent = `📖 현재 ${activePeriod.subject} 시간입니다. 정숙을 유지하고 자율적으로 학습하세요.`;
+            } else {
+                encBoxEl.classList.add('bg-slate-900/90', 'border', 'border-slate-700/70');
+                encTextEl.classList.add('text-slate-200');
+
+                let newPhase = 'before';
+                if (activePeriod) newPhase = 'during';
+                else if (allCompleted) newPhase = 'after';
+
+                if (config.randomMessage) {
+                    if (currentPhaseState !== newPhase || !currentRandomText) {
+                        currentPhaseState = newPhase;
+                        const list = MESSAGE_PRESETS[newPhase];
+                        currentRandomText = list[Math.floor(Math.random() * list.length)];
+                    }
+                    encTextEl.textContent = currentRandomText;
+                } else {
+                    currentPhaseState = newPhase;
+                    if (newPhase === 'during') encTextEl.textContent = config.msgDuring;
+                    else if (newPhase === 'after') encTextEl.textContent = config.msgAfter;
+                    else encTextEl.textContent = config.msgBefore;
+                }
             }
         }
 
-        function renderDashboard() {
-            document.getElementById('displayTitleLeft').innerText = appData.schoolName;
-            document.getElementById('displayTitleRight').innerText = appData.examInfo;
-            document.getElementById('displayTotal').innerText = appData.total;
-            document.getElementById('displayAbsent').innerText = appData.absentCount;
-            document.getElementById('displayPresent').innerText = appData.total - appData.absentCount;
-            document.getElementById('displayAbsentInfo').innerText = appData.absentInfo;
-            document.getElementById('displaySubtitle').innerText = appData.subtitle;
-            
-            document.getElementById('displayNotices').innerHTML = appData.notices.map(item => `
-                <div class="notice-item">
-                    <span class="notice-dot">●</span>
-                    <span class="text-xl font-bold text-white">${item}</span>
-                </div>
-            `).join('');
-            
-            // 등록된 교시 수에 맞춰 행의 높이와 글꼴을 지능적으로 가변화 (표 고정 크기 유지용)
-            const scheduleCount = appData.schedule.length || 1;
-            
-            let fontSizeSubject = "3rem";
-            let fontSizeLabel = "2.2rem";
-            let fontSizeTime = "2.5rem";
+        // 아날로그 시계 렌더링
+        function drawAnalogClock(now) {
+            const canvas = document.getElementById('analog-clock');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const radius = canvas.height / 2;
 
-            if (scheduleCount > 4) {
-                fontSizeSubject = "2.3rem";
-                fontSizeLabel = "1.8rem";
-                fontSizeTime = "2.0rem";
+            ctx.save();
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.translate(radius, radius);
+            const r = radius * 0.92;
+
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, 2 * Math.PI);
+            ctx.fillStyle = '#0f172a';
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#334155';
+            ctx.stroke();
+
+            for (let i = 0; i < 60; i++) {
+                const angle = (i * Math.PI) / 30;
+                ctx.save();
+                ctx.rotate(angle);
+                ctx.beginPath();
+                if (i % 5 === 0) {
+                    ctx.moveTo(0, -r + 5);
+                    ctx.lineTo(0, -r + 16);
+                    ctx.lineWidth = 3;
+                    ctx.strokeStyle = '#cbd5e1';
+                } else {
+                    ctx.moveTo(0, -r + 5);
+                    ctx.lineTo(0, -r + 11);
+                    ctx.lineWidth = 1.2;
+                    ctx.strokeStyle = '#475569';
+                }
+                ctx.stroke();
+                ctx.restore();
             }
-            if (scheduleCount > 5) {
-                fontSizeSubject = "1.8rem";
-                fontSizeLabel = "1.4rem";
-                fontSizeTime = "1.5rem";
+
+            ctx.font = 'bold 21px "JetBrains Mono", sans-serif';
+            ctx.fillStyle = '#e2e8f0';
+            ctx.textBaseline = 'middle';
+            ctx.textAlign = 'center';
+            for (let num = 1; num <= 12; num++) {
+                const ang = (num * Math.PI) / 6;
+                ctx.rotate(ang);
+                ctx.translate(0, -r + 36);
+                ctx.rotate(-ang);
+                ctx.fillText(num.toString(), 0, 0);
+                ctx.rotate(ang);
+                ctx.translate(0, r - 36);
+                ctx.rotate(-ang);
             }
 
-            document.getElementById('displaySchedule').innerHTML = appData.schedule.map(s => `
-                <tr style="height: ${100 / scheduleCount}%;">
-                    <td class="td-label" style="font-size: ${fontSizeLabel}">${s.label}</td>
-                    <td class="td-subject" style="font-size: ${fontSizeSubject}">${s.subject}</td>
-                    <td class="td-time" style="font-size: ${fontSizeTime}">${s.start} ~ ${s.end}</td>
-                </tr>
-            `).join('');
-            
-            localStorage.setItem('examBoardV22_Beckslee', JSON.stringify(appData));
+            const hour = now.getHours() % 12;
+            const minute = now.getMinutes();
+            const second = now.getSeconds();
+
+            const hourAngle = ((hour + minute / 60) * Math.PI) / 6;
+            drawHand(ctx, hourAngle, r * 0.52, 6, '#f8fafc');
+
+            const minuteAngle = ((minute + second / 60) * Math.PI) / 30;
+            drawHand(ctx, minuteAngle, r * 0.76, 4, '#f8fafc');
+
+            if (!config.hideSeconds) {
+                const secondAngle = (second * Math.PI) / 30;
+                drawHand(ctx, secondAngle, r * 0.84, 2, '#ef4444');
+            }
+
+            ctx.beginPath();
+            ctx.arc(0, 0, 5.5, 0, 2 * Math.PI);
+            ctx.fillStyle = '#ef4444';
+            ctx.fill();
+
+            ctx.restore();
         }
 
-        function openSettings() {
-            document.getElementById('setSchoolName').value = appData.schoolName;
-            document.getElementById('setExamInfo').value = appData.examInfo;
-            document.getElementById('setTotal').value = appData.total;
-            document.getElementById('setAbsentCount').value = appData.absentCount;
-            document.getElementById('setAbsentInfo').value = appData.absentInfo;
-            document.getElementById('setNotices').value = appData.notices.join('\n');
-            renderScheduleInputs();
-            document.getElementById('settingsModal').style.display = 'flex';
+        function drawHand(ctx, pos, length, width, color) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.lineWidth = width;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = color;
+            ctx.moveTo(0, 0);
+            ctx.rotate(pos);
+            ctx.lineTo(0, -length);
+            ctx.stroke();
+            ctx.restore();
         }
 
-        function closeSettings() {
-            document.getElementById('settingsModal').style.display = 'none';
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
 
-        function renderScheduleInputs() {
-            const container = document.getElementById('scheduleInputs');
-            container.innerHTML = appData.schedule.map((s, i) => `
-                <div class="flex gap-2 schedule-input-row" data-index="${i}">
-                    <input class="w-16 font-bold text-slate-800" type="text" id="schL_${i}" value="${s.label}">
-                    <input class="flex-1 font-bold text-slate-800" type="text" id="schS_${i}" value="${s.subject}">
-                    <input class="w-32 font-mono text-sm text-slate-800" type="text" id="schT_${i}" value="${s.start}-${s.end}">
-                    <button onclick="removeScheduleRow(${i})" class="text-red-500 hover:text-red-700"><i class="fas fa-times-circle text-xl"></i></button>
-                </div>
-            `).join('');
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2500);
         }
 
-        function addScheduleRow() {
-            appData.schedule.push({ label: `${appData.schedule.length + 1}교시`, start: "09:00", end: "10:00", subject: "과목명" });
-            renderScheduleInputs();
+        // 설정 모달 관련 로직
+        const modal = document.getElementById('settings-modal');
+
+        function initMessagePresetDropdowns() {
+            const mappings = [
+                { selectId: 'select-preset-before', inputId: 'input-msg-before', list: MESSAGE_PRESETS.before },
+                { selectId: 'select-preset-during', inputId: 'input-msg-during', list: MESSAGE_PRESETS.during },
+                { selectId: 'select-preset-after', inputId: 'input-msg-after', list: MESSAGE_PRESETS.after }
+            ];
+
+            mappings.forEach(({ selectId, inputId, list }) => {
+                const selectEl = document.getElementById(selectId);
+                const inputEl = document.getElementById(inputId);
+                selectEl.innerHTML = '<option value="">-- 추천 문구 선택 (4종) --</option>';
+                list.forEach((msg, i) => {
+                    const opt = document.createElement('option');
+                    opt.value = msg;
+                    opt.textContent = `${i + 1}. ${msg.length > 26 ? msg.slice(0, 26) + '...' : msg}`;
+                    selectEl.appendChild(opt);
+                });
+
+                selectEl.onchange = () => {
+                    if (selectEl.value) {
+                        inputEl.value = selectEl.value;
+                    }
+                };
+            });
         }
 
-        function removeScheduleRow(index) {
-            appData.schedule.splice(index, 1);
-            renderScheduleInputs();
+        function toggleRandomMsgUI() {
+            const isRandom = document.getElementById('input-random-msg').checked;
+            const wrapper = document.getElementById('msg-presets-wrapper');
+            if (isRandom) {
+                wrapper.classList.add('opacity-50', 'pointer-events-none');
+            } else {
+                wrapper.classList.remove('opacity-50', 'pointer-events-none');
+            }
         }
 
-        function applySettings() {
-            appData.schoolName = document.getElementById('setSchoolName').value;
-            appData.examInfo = document.getElementById('setExamInfo').value;
-            appData.total = parseInt(document.getElementById('setTotal').value) || 0;
-            appData.absentCount = parseInt(document.getElementById('setAbsentCount').value) || 0;
-            appData.absentInfo = document.getElementById('setAbsentInfo').value;
-            appData.notices = document.getElementById('setNotices').value.split('\n').filter(l => l.trim() !== "");
-            
-            // 설정을 저장하고 적용할 때마다 격려 메시지를 새롭게 랜덤 갱신
-            appData.subtitle = getRandomSubtitle();
-            
-            const rows = document.querySelectorAll('.schedule-input-row');
-            const newSchedule = [];
-            rows.forEach(row => {
-                const idx = row.getAttribute('data-index');
-                const times = document.getElementById(`schT_${idx}`).value.split(/[-~]/);
-                newSchedule.push({
-                    label: document.getElementById(`schL_${idx}`).value,
-                    subject: document.getElementById(`schS_${idx}`).value,
-                    start: (times[0] || "00:00").trim(),
-                    end: (times[1] || "00:00").trim()
+        document.getElementById('input-random-msg').addEventListener('change', toggleRandomMsgUI);
+
+        function openSettingsModal() {
+            initMessagePresetDropdowns();
+
+            document.getElementById('input-title').value = config.title;
+            document.getElementById('input-date').value = config.date;
+            document.getElementById('input-class-info').value = config.classInfo;
+            document.getElementById('input-total').value = config.totalStudents;
+            document.getElementById('input-absent').value = config.absentStudents;
+            document.getElementById('input-absent-names').value = config.absentNames;
+            document.getElementById('input-hide-seconds').checked = config.hideSeconds;
+            document.getElementById('input-random-msg').checked = config.randomMessage || false;
+            document.getElementById('input-msg-before').value = config.msgBefore;
+            document.getElementById('input-msg-during').value = config.msgDuring;
+            document.getElementById('input-msg-after').value = config.msgAfter;
+
+            toggleRandomMsgUI();
+            renderNoticesEditor();
+            renderPeriodsEditor();
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSettingsModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderNoticesEditor() {
+            const container = document.getElementById('notices-editor-list');
+            container.innerHTML = '';
+            config.notices.forEach((notice, index) => {
+                const div = document.createElement('div');
+                div.className = "flex items-center gap-2";
+                div.innerHTML = `
+                    <input type="color" value="${notice.color || '#f8fafc'}" data-idx="${index}" class="notice-color-picker w-9 h-9 rounded cursor-pointer bg-slate-800 border border-slate-600 p-0.5 shrink-0" title="글자색 선택">
+                    <select data-idx="${index}" class="notice-color-preset bg-slate-800 border border-slate-600 rounded-lg px-2 py-2 text-xs text-white shrink-0">
+                        <option value="#f8fafc" ${notice.color === '#f8fafc' ? 'selected' : ''}>흰색(기본)</option>
+                        <option value="#3b82f6" ${notice.color === '#3b82f6' ? 'selected' : ''}>파란색</option>
+                        <option value="#f59e0b" ${notice.color === '#f59e0b' ? 'selected' : ''}>노란색(강조)</option>
+                        <option value="#ef4444" ${notice.color === '#ef4444' ? 'selected' : ''}>빨간색(주의)</option>
+                        <option value="#22c55e" ${notice.color === '#22c55e' ? 'selected' : ''}>초록색</option>
+                    </select>
+                    <input type="text" value="${escapeHtml(notice.text)}" class="notice-text-input flex-1 bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white text-sm">
+                    <button type="button" onclick="removeNoticeRow(${index})" class="px-2.5 py-2 bg-red-900/60 hover:bg-red-800 text-red-200 rounded-lg text-xs font-bold shrink-0">삭제</button>
+                `;
+                container.appendChild(div);
+            });
+
+            container.querySelectorAll('.notice-color-preset').forEach(sel => {
+                sel.addEventListener('change', (e) => {
+                    const idx = e.target.dataset.idx;
+                    const picker = container.querySelector(`.notice-color-picker[data-idx="${idx}"]`);
+                    if (picker) picker.value = e.target.value;
                 });
             });
-            appData.schedule = newSchedule;
-            renderDashboard();
-            closeSettings();
         }
 
-        window.onload = function() { 
-            // 첫 실행 시 문구가 정의되어 있지 않거나 새로 로드될 때 갱신하도록 처리
-            appData.subtitle = getRandomSubtitle();
-            renderDashboard(); 
-            createClockNumbers(); 
-            setInterval(updateTime, 1000); 
-            updateTime(); 
+        window.removeNoticeRow = function(index) {
+            syncTempEditorData();
+            config.notices.splice(index, 1);
+            renderNoticesEditor();
         };
-        window.onresize = createClockNumbers;
+
+        function renderPeriodsEditor() {
+            const container = document.getElementById('periods-editor-list');
+            container.innerHTML = '';
+            config.periods.forEach((p, index) => {
+                const div = document.createElement('div');
+                div.className = "grid grid-cols-12 gap-2 items-center";
+                div.innerHTML = `
+                    <input type="text" value="${escapeHtml(p.name)}" placeholder="교시" class="period-name col-span-3 bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white text-center font-bold">
+                    <input type="text" value="${escapeHtml(p.subject)}" placeholder="과목명" class="period-subject col-span-4 bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white text-center font-bold">
+                    <input type="time" value="${p.start}" class="period-start col-span-2 bg-slate-800 border border-slate-600 rounded-lg px-2 py-2 text-white text-center font-mono-clock">
+                    <input type="time" value="${p.end}" class="period-end col-span-2 bg-slate-800 border border-slate-600 rounded-lg px-2 py-2 text-white text-center font-mono-clock">
+                    <button type="button" onclick="removePeriodRow(${index})" class="col-span-1 py-2 bg-red-900/60 hover:bg-red-800 text-red-200 rounded-lg text-xs font-bold">삭제</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        window.removePeriodRow = function(index) {
+            syncTempEditorData();
+            config.periods.splice(index, 1);
+            renderPeriodsEditor();
+        };
+
+        function syncTempEditorData() {
+            const noticeRows = document.querySelectorAll('#notices-editor-list > div');
+            const newNotices = [];
+            noticeRows.forEach(row => {
+                const text = row.querySelector('.notice-text-input').value.trim();
+                const color = row.querySelector('.notice-color-picker').value;
+                if (text) newNotices.push({ text, color });
+            });
+            config.notices = newNotices;
+
+            const periodRows = document.querySelectorAll('#periods-editor-list > div');
+            const newPeriods = [];
+            periodRows.forEach(row => {
+                const name = row.querySelector('.period-name').value.trim();
+                const subject = row.querySelector('.period-subject').value.trim();
+                const start = row.querySelector('.period-start').value;
+                const end = row.querySelector('.period-end').value;
+                if (name && start && end) {
+                    newPeriods.push({ name, subject, start, end });
+                }
+            });
+            config.periods = newPeriods;
+        }
+
+        document.getElementById('btn-settings').addEventListener('click', openSettingsModal);
+        document.getElementById('btn-close-modal').addEventListener('click', closeSettingsModal);
+        document.getElementById('btn-cancel-modal').addEventListener('click', closeSettingsModal);
+
+        document.getElementById('btn-add-notice').addEventListener('click', () => {
+            syncTempEditorData();
+            config.notices.push({ text: "새로운 유의사항을 입력하세요.", color: "#f8fafc" });
+            renderNoticesEditor();
+        });
+
+        document.getElementById('btn-add-period').addEventListener('click', () => {
+            syncTempEditorData();
+            const nextNum = config.periods.length + 1;
+            config.periods.push({ name: `${nextNum}교시`, subject: "과목", start: "13:00", end: "13:45" });
+            renderPeriodsEditor();
+        });
+
+        document.getElementById('btn-save-settings').addEventListener('click', () => {
+            syncTempEditorData();
+            config.title = document.getElementById('input-title').value.trim() || DEFAULT_CONFIG.title;
+            config.date = document.getElementById('input-date').value.trim() || DEFAULT_CONFIG.date;
+            config.classInfo = document.getElementById('input-class-info').value.trim();
+            config.totalStudents = parseInt(document.getElementById('input-total').value) || 0;
+            config.absentStudents = parseInt(document.getElementById('input-absent').value) || 0;
+            config.absentNames = document.getElementById('input-absent-names').value.trim();
+            config.hideSeconds = document.getElementById('input-hide-seconds').checked;
+            config.randomMessage = document.getElementById('input-random-msg').checked;
+            config.msgBefore = document.getElementById('input-msg-before').value.trim();
+            config.msgDuring = document.getElementById('input-msg-during').value.trim();
+            config.msgAfter = document.getElementById('input-msg-after').value.trim();
+
+            currentPhaseState = null;
+
+            localStorage.setItem('examBoardConfig_v4', JSON.stringify(config));
+            renderStaticUI();
+            updateDashboard();
+            closeSettingsModal();
+            showToast("설정이 저장 및 적용되었습니다.");
+        });
+
+        document.getElementById('btn-reset-default').addEventListener('click', () => {
+            config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+            localStorage.removeItem('examBoardConfig_v4');
+            localStorage.removeItem('examBoardConfig_v3');
+            simOffsetMs = null;
+            currentPhaseState = null;
+            document.getElementById('sim-indicator').classList.add('hidden');
+            openSettingsModal();
+            renderStaticUI();
+            updateDashboard();
+            showToast("초기 기본값으로 복원되었습니다.");
+        });
+
+        document.getElementById('btn-apply-sim').addEventListener('click', () => {
+            const timeVal = document.getElementById('input-sim-time').value;
+            if (!timeVal) return;
+            const parts = timeVal.split(':').map(Number);
+            const target = new Date();
+            target.setHours(parts[0] || 0, parts[1] || 0, parts[2] || 0, 0);
+            simOffsetMs = target.getTime() - Date.now();
+            document.getElementById('sim-indicator').classList.remove('hidden');
+            updateDashboard();
+            showToast(`가상 시간(${timeVal})이 적용되었습니다.`);
+        });
+
+        document.getElementById('btn-reset-real-time').addEventListener('click', () => {
+            simOffsetMs = null;
+            document.getElementById('sim-indicator').classList.add('hidden');
+            updateDashboard();
+            showToast("현재 실제 시스템 시각으로 복귀했습니다.");
+        });
+
+        document.getElementById('btn-fullscreen').addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {
+                    showToast("브라우저 정책상 F11 키를 눌러 전체화면을 이용해 주세요.");
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderStaticUI();
+            updateDashboard();
+            setInterval(updateDashboard, 1000);
+        });
     </script>
 </body>
 </html>
