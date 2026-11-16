@@ -69,7 +69,7 @@
     <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-2.5 border-b border-slate-800/80 shrink-0">
         <div class="flex items-center gap-3 flex-wrap">
             <h1 id="header-school-exam" class="text-3xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight text-white">
-                순천승주중학교 &nbsp;2026학년도 제2학기 2차고사
+                순천XX중학교 &nbsp;2026학년도 제1학기 2차고사
             </h1>
         </div>
         <!-- 상태별 자동 변경 응원/안내 문구 (깜박이는 점 제거) -->
@@ -84,7 +84,7 @@
     <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 py-3 min-h-0">
         
         <!-- 좌측 컬럼 (날짜 + 유의사항 + 고사실/인원현황) : 5/12 비중 -->
-        <section class="lg:col-span-5 flex flex-col gap-3.5 min-h-0">
+        <section class="lg:col-span-5 flex flex-col gap-4 min-h-0">
             
             <!-- 상단 카드: 날짜 및 유의사항 -->
             <div class="flex-1 bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col shadow-xl min-h-0">
@@ -96,62 +96,67 @@
                 </div>
 
                 <!-- 유의사항 소제목 -->
-                <div class="flex items-center justify-center gap-2 pb-2.5 mb-3 border-b border-slate-800 shrink-0">
+                <div class="flex items-center justify-center gap-2 pb-2.5 mb-2 border-b border-slate-800 shrink-0">
                     <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                     </svg>
                     <h2 class="text-lg sm:text-xl font-extrabold text-slate-100 tracking-wider">유의사항</h2>
                 </div>
 
-                <!-- 유의사항 리스트 -->
-                <ul id="notices-list" class="flex-1 flex flex-col justify-center gap-3 overflow-y-auto pr-1 text-lg sm:text-xl lg:text-[1.3rem] leading-snug break-keep">
+                <!-- 유의사항 리스트 (항목 수에 따라 유연하게 스크롤 및 간격 조절) -->
+                <ul id="notices-list" class="flex-1 flex flex-col justify-evenly overflow-y-auto pr-1 text-base sm:text-lg lg:text-[1.15rem] leading-snug break-keep my-1">
                     <!-- JS로 렌더링됨 -->
                 </ul>
             </div>
 
-            <!-- 하단 카드: 학년·반 표시 및 인원 현황 -->
-            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl shrink-0 flex flex-col gap-3">
+            <!-- 하단 카드: 학년·반 표시 및 인원 현황 (유의사항 개수가 늘어나면 컴팩트하게 축소됨) -->
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-3.5 sm:p-4 shadow-xl shrink-0 flex flex-col gap-2.5">
                 <!-- 고사실 정보 (학년·반 표시 바) -->
-                <div class="flex items-center justify-between bg-gradient-to-r from-blue-950/90 to-slate-900 border border-blue-800/50 rounded-xl px-5 py-2.5">
-                    <div class="flex items-center gap-2.5">
-                        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="flex items-center justify-between bg-gradient-to-r from-blue-950/90 to-slate-900 border border-blue-800/50 rounded-xl px-4 py-2">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
                         </svg>
-                        <span class="text-base sm:text-lg font-bold text-blue-300">고사실 정보</span>
+                        <span class="text-sm sm:text-base font-bold text-blue-300">고사실 정보</span>
                     </div>
-                    <span id="class-info-display" class="text-2xl sm:text-3xl font-black text-white tracking-wider">
+                    <span id="class-info-display" class="text-xl sm:text-2xl font-black text-white tracking-wider">
                         1학년 3반
                     </span>
                 </div>
 
                 <!-- 재적 / 응시 / 결시 현황판 -->
                 <div class="grid grid-cols-1 divide-y divide-slate-800/80 bg-[#0f172a] rounded-xl border border-slate-800/90 overflow-hidden">
-                    <div class="flex justify-between items-center px-5 py-2">
-                        <span class="text-lg sm:text-xl font-bold text-slate-300">재적</span>
-                        <span id="total-students-display" class="text-2xl sm:text-3xl font-black font-mono-clock text-white">28</span>
+                    <div class="flex justify-between items-center px-4 py-1.5">
+                        <span class="text-base sm:text-lg font-bold text-slate-300">재적</span>
+                        <span id="total-students-display" class="text-xl sm:text-2xl font-black font-mono-clock text-white">28</span>
                     </div>
-                    <div class="flex justify-between items-center px-5 py-2">
-                        <span class="text-lg sm:text-xl font-bold text-slate-300">응시</span>
-                        <span id="present-students-display" class="text-2xl sm:text-3xl font-black font-mono-clock text-white">28</span>
+                    <div class="flex justify-between items-center px-4 py-1.5">
+                        <span class="text-base sm:text-lg font-bold text-slate-300">응시</span>
+                        <span id="present-students-display" class="text-xl sm:text-2xl font-black font-mono-clock text-white">28</span>
                     </div>
-                    <div class="flex justify-between items-center px-5 py-2">
-                        <span class="text-lg sm:text-xl font-bold text-red-400">결시</span>
-                        <span id="absent-students-display" class="text-2xl sm:text-3xl font-black font-mono-clock text-red-500">0</span>
+                    <div class="flex justify-between items-center px-4 py-1.5">
+                        <span class="text-base sm:text-lg font-bold text-red-400">결시</span>
+                        <span id="absent-students-display" class="text-xl sm:text-2xl font-black font-mono-clock text-red-500">0</span>
                     </div>
                 </div>
 
                 <!-- 결시 명단 바 -->
                 <div class="flex items-center rounded-xl overflow-hidden border border-slate-800 bg-[#0f172a]">
-                    <div class="bg-red-950/70 border-r border-red-900/50 px-5 py-2.5 flex items-center gap-2 shrink-0">
-                        <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="bg-red-950/70 border-r border-red-900/50 px-4 py-2 flex items-center gap-2 shrink-0">
+                        <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6"></path>
                         </svg>
-                        <span class="text-base sm:text-lg font-bold text-red-300">결시 명단</span>
+                        <span class="text-sm sm:text-base font-bold text-red-300">결시 명단</span>
                     </div>
-                    <div id="absent-names-display" class="px-5 py-2 text-lg sm:text-xl font-bold text-slate-200 truncate">
+                    <div id="absent-names-display" class="px-4 py-1.5 text-base sm:text-lg font-bold text-slate-200 truncate">
                         결시 없음
                     </div>
                 </div>
+            </div>
+
+            <!-- 검정색 카드 박스 완전히 바깥쪽 하단으로 이동 -->
+            <div class="text-xs sm:text-sm font-mono-clock text-slate-500/90 tracking-wide px-1 mt-1">
+                Built &amp; Authored by Beckslee
             </div>
         </section>
 
@@ -184,7 +189,7 @@
             <div class="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-stretch min-h-[270px]">
                 
                 <!-- 디지털 시계 및 남은 시간 박스 (7/12) -->
-                <div class="sm:col-span-7 bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-between shadow-xl h-full">
+                <div class="sm:col-span-7 bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center shadow-xl h-full">
                     <div class="flex-1 flex flex-col items-center justify-center w-full">
                         <!-- 현재 시각 (디지털) -->
                         <div class="bg-[#0b1120]/80 border border-slate-800/90 rounded-2xl px-6 py-3 sm:px-8 sm:py-4 shadow-inner">
@@ -200,11 +205,6 @@
                                 13분 28초 남음
                             </span>
                         </div>
-                    </div>
-
-                    <!-- 전자시계 아래 제작자 표기 -->
-                    <div class="pt-1.5 text-xs sm:text-sm font-mono-clock text-slate-500/90 tracking-wide">
-                        Built &amp; Authored by Beckslee
                     </div>
                 </div>
 
@@ -427,7 +427,7 @@
 
         // 기본 설정 데이터
         const DEFAULT_CONFIG = {
-            title: "순천승주중학교  2026학년도 제2학기 2차고사",
+            title: "순천승주중학교  2026학년도 제1학기 2차고사",
             date: "2026년 11월 16일 (월)",
             classInfo: "1학년 3반",
             totalStudents: 28,
