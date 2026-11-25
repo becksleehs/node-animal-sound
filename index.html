@@ -69,10 +69,10 @@
     <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-2.5 border-b border-slate-800/80 shrink-0">
         <div class="flex items-center gap-3 flex-wrap">
             <h1 id="header-school-exam" class="text-3xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight text-white">
-                순천XX중학교 &nbsp;2026학년도 제1학기 2차고사
+                순천승주중학교 &nbsp;2026학년도 제1학기 2차고사
             </h1>
         </div>
-        <!-- 상태별 자동 변경 응원/안내 문구 (깜박이는 점 제거) -->
+        <!-- 상태별 자동 변경 응원/안내 문구 -->
         <div id="encouragement-box" class="flex items-center bg-slate-900/90 border border-slate-700/70 px-5 py-1.5 rounded-full shadow-inner transition-colors duration-300">
             <p id="encouragement-text" class="text-sm sm:text-base lg:text-lg font-bold text-slate-200">
                 노력은 배신하지 않습니다. 끝까지 힘내세요!
@@ -84,35 +84,35 @@
     <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 py-3 min-h-0">
         
         <!-- 좌측 컬럼 (날짜 + 유의사항 + 고사실/인원현황) : 5/12 비중 -->
-        <section class="lg:col-span-5 flex flex-col gap-4 min-h-0">
+        <section class="lg:col-span-5 flex flex-col gap-3.5 min-h-0">
             
             <!-- 상단 카드: 날짜 및 유의사항 -->
             <div class="flex-1 bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col shadow-xl min-h-0">
                 <!-- 날짜 배너 -->
-                <div class="bg-[#172554]/80 border border-blue-900/70 rounded-xl py-2.5 px-4 text-center mb-3 shadow-inner shrink-0">
+                <div class="bg-[#172554]/80 border border-blue-900/70 rounded-xl py-2 px-4 text-center mb-2.5 shadow-inner shrink-0">
                     <span id="exam-date-display" class="text-xl sm:text-2xl lg:text-[1.6rem] font-extrabold text-white tracking-wide">
                         2026년 11월 16일 (월)
                     </span>
                 </div>
 
                 <!-- 유의사항 소제목 -->
-                <div class="flex items-center justify-center gap-2 pb-2.5 mb-2 border-b border-slate-800 shrink-0">
+                <div class="flex items-center justify-center gap-2 pb-2 mb-2.5 border-b border-slate-800 shrink-0">
                     <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                     </svg>
                     <h2 class="text-lg sm:text-xl font-extrabold text-slate-100 tracking-wider">유의사항</h2>
                 </div>
 
-                <!-- 유의사항 리스트 (항목 수에 따라 유연하게 스크롤 및 간격 조절) -->
-                <ul id="notices-list" class="flex-1 flex flex-col justify-evenly overflow-y-auto pr-1 text-base sm:text-lg lg:text-[1.15rem] leading-snug break-keep my-1">
+                <!-- 유의사항 리스트: 교실 뒷자리에서도 잘 보이도록 글자 크기 확대 및 줄간격/항목간 간격 최적화 -->
+                <ul id="notices-list" class="flex-1 flex flex-col justify-center gap-2 xl:gap-2.5 overflow-y-auto pr-1 text-xl sm:text-2xl lg:text-[1.5rem] xl:text-[1.72rem] leading-[1.28] break-keep">
                     <!-- JS로 렌더링됨 -->
                 </ul>
             </div>
 
-            <!-- 하단 카드: 학년·반 표시 및 인원 현황 (유의사항 개수가 늘어나면 컴팩트하게 축소됨) -->
-            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-3.5 sm:p-4 shadow-xl shrink-0 flex flex-col gap-2.5">
+            <!-- 하단 카드: 학년·반 표시 및 인원 현황 -->
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-3.5 sm:p-4 shadow-xl shrink-0 flex flex-col gap-2">
                 <!-- 고사실 정보 (학년·반 표시 바) -->
-                <div class="flex items-center justify-between bg-gradient-to-r from-blue-950/90 to-slate-900 border border-blue-800/50 rounded-xl px-4 py-2">
+                <div class="flex items-center justify-between bg-gradient-to-r from-blue-950/90 to-slate-900 border border-blue-800/50 rounded-xl px-4 py-1.5">
                     <div class="flex items-center gap-2">
                         <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
@@ -126,15 +126,15 @@
 
                 <!-- 재적 / 응시 / 결시 현황판 -->
                 <div class="grid grid-cols-1 divide-y divide-slate-800/80 bg-[#0f172a] rounded-xl border border-slate-800/90 overflow-hidden">
-                    <div class="flex justify-between items-center px-4 py-1.5">
+                    <div class="flex justify-between items-center px-4 py-1">
                         <span class="text-base sm:text-lg font-bold text-slate-300">재적</span>
                         <span id="total-students-display" class="text-xl sm:text-2xl font-black font-mono-clock text-white">28</span>
                     </div>
-                    <div class="flex justify-between items-center px-4 py-1.5">
+                    <div class="flex justify-between items-center px-4 py-1">
                         <span class="text-base sm:text-lg font-bold text-slate-300">응시</span>
                         <span id="present-students-display" class="text-xl sm:text-2xl font-black font-mono-clock text-white">28</span>
                     </div>
-                    <div class="flex justify-between items-center px-4 py-1.5">
+                    <div class="flex justify-between items-center px-4 py-1">
                         <span class="text-base sm:text-lg font-bold text-red-400">결시</span>
                         <span id="absent-students-display" class="text-xl sm:text-2xl font-black font-mono-clock text-red-500">0</span>
                     </div>
@@ -142,66 +142,66 @@
 
                 <!-- 결시 명단 바 -->
                 <div class="flex items-center rounded-xl overflow-hidden border border-slate-800 bg-[#0f172a]">
-                    <div class="bg-red-950/70 border-r border-red-900/50 px-4 py-2 flex items-center gap-2 shrink-0">
+                    <div class="bg-red-950/70 border-r border-red-900/50 px-4 py-1.5 flex items-center gap-2 shrink-0">
                         <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6"></path>
                         </svg>
                         <span class="text-sm sm:text-base font-bold text-red-300">결시 명단</span>
                     </div>
-                    <div id="absent-names-display" class="px-4 py-1.5 text-base sm:text-lg font-bold text-slate-200 truncate">
+                    <div id="absent-names-display" class="px-4 py-1 text-base sm:text-lg font-bold text-slate-200 truncate">
                         결시 없음
                     </div>
                 </div>
             </div>
 
-            <!-- 검정색 카드 박스 완전히 바깥쪽 하단으로 이동 -->
-            <div class="text-xs sm:text-sm font-mono-clock text-slate-500/90 tracking-wide px-1 mt-1">
+            <!-- 카드 박스 바깥쪽 하단 저작권 표기 -->
+            <div class="text-xs sm:text-sm font-mono-clock text-slate-500/90 tracking-wide px-1">
                 Built &amp; Authored by Beckslee
             </div>
         </section>
 
-        <!-- 우측 컬럼 (시간표 테이블 + 디지털 시계/남은시간 + 아날로그 시계) : 7/12 비중 -->
-        <section class="lg:col-span-7 flex flex-col justify-between gap-3.5 min-h-0">
+        <!-- 우측 컬럼 (메인 시간표 확대 + 하단 시계 영역 컴팩트 배치) : 7/12 비중 -->
+        <section class="lg:col-span-7 flex flex-col gap-3 min-h-0">
             
-            <!-- 상단: 시간표 카드 -->
-            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col shadow-xl shrink-0">
+            <!-- 상단: 시간표 카드 (flex-1을 부여하여 우측 메인 영역 차지) -->
+            <div class="flex-1 bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col shadow-xl min-h-0">
                 <!-- 시간표 타이틀 바 -->
-                <div class="bg-slate-800/70 border border-slate-700/60 rounded-xl py-1.5 text-center mb-2 shrink-0">
+                <div class="bg-slate-800/70 border border-slate-700/60 rounded-xl py-1.5 text-center mb-2.5 shrink-0">
                     <h2 class="text-xl sm:text-2xl font-extrabold tracking-[0.5em] text-slate-100 pl-[0.5em]">
                         시간표
                     </h2>
                 </div>
 
                 <!-- 테이블 컬럼 헤더 -->
-                <div class="grid grid-cols-12 text-center py-1.5 px-3 bg-slate-900/90 rounded-lg text-sm sm:text-base font-bold text-slate-400 mb-1.5 shrink-0">
+                <div class="grid grid-cols-12 text-center py-1.5 px-3 bg-slate-900/90 rounded-lg text-sm sm:text-base lg:text-lg font-bold text-slate-400 mb-2 shrink-0">
                     <div class="col-span-3">교시</div>
                     <div class="col-span-4">과목</div>
                     <div class="col-span-5">시험시간</div>
                 </div>
 
-                <!-- 교시 리스트 컨테이너 -->
-                <div id="timetable-list" class="flex flex-col gap-1.5">
+                <!-- 교시 리스트 컨테이너 (세로 공간을 꽉 채우도록 flex-1 및 균등 분배) -->
+                <div id="timetable-list" class="flex-1 flex flex-col justify-between gap-2 min-h-0">
                     <!-- JS로 동적 렌더링 -->
                 </div>
             </div>
 
             <!-- 하단: 디지털 시계(남은 시간 포함) & 아날로그 시계 영역 -->
-            <div class="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-stretch min-h-[270px]">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-stretch shrink-0 h-auto sm:h-[265px] xl:h-[300px]">
                 
                 <!-- 디지털 시계 및 남은 시간 박스 (7/12) -->
                 <div class="sm:col-span-7 bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center shadow-xl h-full">
-                    <div class="flex-1 flex flex-col items-center justify-center w-full">
+                    <div class="flex flex-col items-center justify-center w-full">
                         <!-- 현재 시각 (디지털) -->
                         <div class="bg-[#0b1120]/80 border border-slate-800/90 rounded-2xl px-6 py-3 sm:px-8 sm:py-4 shadow-inner">
-                            <div id="digital-clock" class="font-mono-clock text-6xl sm:text-7xl xl:text-[5.8rem] font-extrabold neon-clock-yellow tracking-wider leading-none">
+                            <div id="digital-clock" class="font-mono-clock text-6xl sm:text-7xl xl:text-[5.7rem] font-extrabold neon-clock-yellow tracking-wider leading-none">
                                 10:26:32
                             </div>
                         </div>
 
                         <!-- 남은 시간 표시 영역 -->
                         <div id="remaining-time-container" class="mt-3.5 flex items-center gap-3 px-5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/70">
-                            <span id="remaining-label" class="text-sm sm:text-base font-bold text-slate-400">2교시 종료까지</span>
-                            <span id="remaining-time" class="font-mono-clock text-lg sm:text-xl font-extrabold text-sky-300">
+                            <span id="remaining-label" class="text-sm sm:text-base lg:text-lg font-bold text-slate-400">2교시 종료까지</span>
+                            <span id="remaining-time" class="font-mono-clock text-lg sm:text-xl lg:text-2xl font-extrabold text-sky-300">
                                 13분 28초 남음
                             </span>
                         </div>
@@ -209,8 +209,8 @@
                 </div>
 
                 <!-- 아날로그 시계 박스 (5/12) -->
-                <div class="sm:col-span-5 bg-[#111827] border border-slate-800 rounded-2xl p-2 flex items-center justify-center shadow-xl h-full">
-                    <canvas id="analog-clock" width="330" height="330" class="max-w-full max-h-full h-auto"></canvas>
+                <div class="sm:col-span-5 bg-[#111827] border border-slate-800 rounded-2xl p-2.5 flex items-center justify-center shadow-xl h-full overflow-hidden">
+                    <canvas id="analog-clock" width="320" height="320" class="max-h-full w-auto aspect-square"></canvas>
                 </div>
 
             </div>
@@ -303,6 +303,14 @@
                     <div class="flex flex-wrap justify-between items-center gap-2">
                         <h4 class="font-bold text-blue-400 text-base">2. 시계 옵션 및 상황별 자동 안내 문구</h4>
                         <div class="flex flex-wrap items-center gap-2">
+                            <!-- 종료 10분 전 음성 안내 체크박스 -->
+                            <div class="flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-600 hover:border-blue-500 transition">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="input-voice-alert" class="w-4 h-4 accent-blue-500 rounded">
+                                    <span class="font-bold text-sky-300 text-xs sm:text-sm">종료 10분 전 음성 안내</span>
+                                </label>
+                                <button type="button" id="btn-test-voice" class="bg-sky-700 hover:bg-sky-600 text-white px-2.5 py-0.5 rounded text-xs font-bold" title="안내 음성 미리듣기">미리듣기</button>
+                            </div>
                             <!-- 문구 랜덤 표시 체크박스 -->
                             <label class="flex items-center gap-2 cursor-pointer bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-600 hover:border-blue-500 transition">
                                 <input type="checkbox" id="input-random-msg" class="w-4 h-4 accent-blue-500 rounded">
@@ -435,6 +443,7 @@
             absentNames: "",
             hideSeconds: false,
             randomMessage: false,
+            voiceAlert10Min: true,
             msgBefore: MESSAGE_PRESETS.before[0],
             msgDuring: MESSAGE_PRESETS.during[1],
             msgAfter: MESSAGE_PRESETS.after[0],
@@ -473,6 +482,47 @@
         let simOffsetMs = null;
         let currentPhaseState = null;
         let currentRandomText = "";
+        let lastAnnouncedPeriodKey = "";
+
+        // 브라우저 한국어 음성 목록 로드 및 성별 매칭
+        let cachedVoices = [];
+        if ('speechSynthesis' in window) {
+            const loadVoices = () => {
+                cachedVoices = window.speechSynthesis.getVoices();
+            };
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        // 종료 10분 전 한국어 여성 음성 안내 함수 (Web Speech API)
+        function speak10MinWarning() {
+            if (!('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const voices = window.speechSynthesis.getVoices();
+                if (voices.length > 0) cachedVoices = voices;
+
+                const utterance = new SpeechSynthesisUtterance("시험 종료 10분 전입니다");
+                utterance.lang = 'ko-KR';
+
+                const koVoices = cachedVoices.filter(v => v.lang.toLowerCase().includes('ko'));
+                const femaleKeywords = ['female', 'woman', 'sunhi', 'heami', 'yuna', 'sora', 'seoyeon', 'jiyoung', 'google', '여성', '여자'];
+
+                const femaleVoice = koVoices.find(v =>
+                    femaleKeywords.some(kw => v.name.toLowerCase().includes(kw))
+                ) || koVoices[0];
+
+                if (femaleVoice) {
+                    utterance.voice = femaleVoice;
+                }
+                utterance.pitch = 1.05;
+                utterance.rate = 0.96;
+
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {
+                console.warn("음성 안내 재생 오류:", e);
+            }
+        }
 
         // 현재 시각 가져오기 (가상 시간 시뮬레이션 지원)
         function getCurrentTime() {
@@ -498,15 +548,22 @@
             document.getElementById('absent-names-display').textContent =
                 (absent > 0 && config.absentNames.trim() !== "") ? config.absentNames : "결시 없음";
 
-            // 유의사항 렌더링
+            // 유의사항 렌더링: 항목 수에 따라 간격 자동 미세 조정 및 가독성 강화
             const noticesContainer = document.getElementById('notices-list');
             noticesContainer.innerHTML = '';
+            
+            if (config.notices.length >= 7) {
+                noticesContainer.className = "flex-1 flex flex-col justify-evenly gap-1.5 overflow-y-auto pr-1 text-lg sm:text-xl lg:text-[1.35rem] xl:text-[1.5rem] leading-[1.24] break-keep";
+            } else {
+                noticesContainer.className = "flex-1 flex flex-col justify-center gap-2 xl:gap-2.5 overflow-y-auto pr-1 text-xl sm:text-2xl lg:text-[1.5rem] xl:text-[1.72rem] leading-[1.28] break-keep";
+            }
+
             config.notices.forEach(item => {
                 const li = document.createElement('li');
-                li.className = "flex items-start gap-3";
+                li.className = "flex items-start gap-2.5";
                 li.style.color = item.color || "#f8fafc";
                 li.innerHTML = `
-                    <span class="text-blue-400 font-black mt-0.5 shrink-0">•</span>
+                    <span class="text-blue-400 font-black shrink-0">•</span>
                     <span class="font-bold tracking-tight">${escapeHtml(item.text)}</span>
                 `;
                 noticesContainer.appendChild(li);
@@ -547,7 +604,7 @@
             // 2. 아날로그 시계 그리기
             drawAnalogClock(now);
 
-            // 3. 교시 상태 판별 및 시간표 렌더링
+            // 3. 교시 상태 판별 및 시간표 렌더링 (확대된 메인 시간표에 맞춰 flex-1 행 구성)
             const timetableContainer = document.getElementById('timetable-list');
             timetableContainer.innerHTML = '';
 
@@ -574,45 +631,45 @@
                     }
                 }
 
-                // 교시 행(Row) 생성
+                // 교시 행(Row) 생성 - flex-1을 주어 시간표 박스의 세로 높이를 꽉 채워 크게 보이도록 함
                 const row = document.createElement('div');
                 if (status === 'active') {
-                    row.className = "active-period-box grid grid-cols-12 items-center text-center py-2.5 px-3 rounded-xl transition-all duration-300";
+                    row.className = "flex-1 active-period-box grid grid-cols-12 items-center text-center py-2 px-3 rounded-xl transition-all duration-300";
                     row.innerHTML = `
-                        <div class="col-span-3 text-2xl sm:text-3xl xl:text-[2.1rem] font-extrabold text-white flex items-center justify-center gap-1.5">
+                        <div class="col-span-3 text-3xl sm:text-4xl xl:text-[2.7rem] font-extrabold text-white flex items-center justify-center gap-1.5">
                             <span>${escapeHtml(p.name)}</span>
                         </div>
-                        <div class="col-span-4 text-3xl sm:text-4xl xl:text-[2.65rem] font-black neon-text-yellow tracking-wide leading-tight">
+                        <div class="col-span-4 text-4xl sm:text-5xl xl:text-[3.45rem] font-black neon-text-yellow tracking-wide leading-tight">
                             ${escapeHtml(p.subject)}
                         </div>
-                        <div class="col-span-5 font-mono-clock text-2xl sm:text-3xl xl:text-[2.1rem] font-extrabold text-white tracking-tight">
+                        <div class="col-span-5 font-mono-clock text-3xl sm:text-4xl xl:text-[2.65rem] font-extrabold text-white tracking-tight">
                             ${escapeHtml(p.start)} ~ ${escapeHtml(p.end)}
                         </div>
                     `;
                 } else if (status === 'completed') {
-                    row.className = "completed-period grid grid-cols-12 items-center text-center py-2.5 px-3 rounded-xl bg-slate-900/40 border border-slate-800/50";
+                    row.className = "flex-1 completed-period grid grid-cols-12 items-center text-center py-2 px-3 rounded-xl bg-slate-900/40 border border-slate-800/50";
                     row.innerHTML = `
-                        <div class="col-span-3 text-2xl sm:text-3xl xl:text-[1.95rem] font-bold text-slate-400 flex items-center justify-center gap-1.5">
+                        <div class="col-span-3 text-3xl sm:text-4xl xl:text-[2.45rem] font-bold text-slate-400 flex items-center justify-center gap-1.5">
                             <span>${escapeHtml(p.name)}</span>
-                            <span class="text-xs bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">종료</span>
+                            <span class="text-xs sm:text-sm bg-slate-800 text-slate-400 px-2 py-0.5 rounded">종료</span>
                         </div>
-                        <div class="col-span-4 text-3xl sm:text-4xl xl:text-[2.5rem] font-extrabold text-slate-400 leading-tight">
+                        <div class="col-span-4 text-4xl sm:text-5xl xl:text-[3.25rem] font-extrabold text-slate-400 leading-tight">
                             ${escapeHtml(p.subject)}
                         </div>
-                        <div class="col-span-5 font-mono-clock text-2xl sm:text-3xl xl:text-[1.95rem] font-bold text-slate-500 tracking-tight">
+                        <div class="col-span-5 font-mono-clock text-3xl sm:text-4xl xl:text-[2.45rem] font-bold text-slate-500 tracking-tight">
                             ${escapeHtml(p.start)} ~ ${escapeHtml(p.end)}
                         </div>
                     `;
                 } else {
-                    row.className = "grid grid-cols-12 items-center text-center py-2.5 px-3 rounded-xl bg-[#0f172a]/90 border border-slate-800/90 transition-all";
+                    row.className = "flex-1 grid grid-cols-12 items-center text-center py-2 px-3 rounded-xl bg-[#0f172a]/90 border border-slate-800/90 transition-all";
                     row.innerHTML = `
-                        <div class="col-span-3 text-2xl sm:text-3xl xl:text-[2.05rem] font-extrabold text-white">
+                        <div class="col-span-3 text-3xl sm:text-4xl xl:text-[2.55rem] font-extrabold text-white">
                             ${escapeHtml(p.name)}
                         </div>
-                        <div class="col-span-4 text-3xl sm:text-4xl xl:text-[2.6rem] font-black text-[#3b82f6] leading-tight">
+                        <div class="col-span-4 text-4xl sm:text-5xl xl:text-[3.35rem] font-black text-[#3b82f6] leading-tight">
                             ${escapeHtml(p.subject)}
                         </div>
-                        <div class="col-span-5 font-mono-clock text-2xl sm:text-3xl xl:text-[2.05rem] font-extrabold text-white tracking-tight">
+                        <div class="col-span-5 font-mono-clock text-3xl sm:text-4xl xl:text-[2.55rem] font-extrabold text-white tracking-tight">
                             ${escapeHtml(p.start)} ~ ${escapeHtml(p.end)}
                         </div>
                     `;
@@ -676,6 +733,13 @@
                 encBoxEl.classList.add('bg-orange-950/90', 'border', 'border-orange-500');
                 encTextEl.classList.add('text-orange-300');
                 encTextEl.textContent = "⚠️ 시험 종료 10분 전입니다. 지금부터 OMR 답안지 교체가 불가능합니다.";
+
+                // 종료 10분 전 진입 시 교시당 1회 음성 안내 실행
+                const periodKey = `${activePeriod.name}_${activePeriod.start}_${activePeriod.end}`;
+                if (config.voiceAlert10Min !== false && lastAnnouncedPeriodKey !== periodKey) {
+                    lastAnnouncedPeriodKey = periodKey;
+                    speak10MinWarning();
+                }
             } else if (isSpecialStudyPeriod) {
                 encBoxEl.classList.add('bg-slate-900/90', 'border', 'border-slate-700/70');
                 encTextEl.classList.add('text-blue-300');
@@ -731,12 +795,12 @@
                 ctx.beginPath();
                 if (i % 5 === 0) {
                     ctx.moveTo(0, -r + 5);
-                    ctx.lineTo(0, -r + 16);
-                    ctx.lineWidth = 3;
+                    ctx.lineTo(0, -r + 14);
+                    ctx.lineWidth = 2.8;
                     ctx.strokeStyle = '#cbd5e1';
                 } else {
                     ctx.moveTo(0, -r + 5);
-                    ctx.lineTo(0, -r + 11);
+                    ctx.lineTo(0, -r + 10);
                     ctx.lineWidth = 1.2;
                     ctx.strokeStyle = '#475569';
                 }
@@ -744,18 +808,18 @@
                 ctx.restore();
             }
 
-            ctx.font = 'bold 21px "JetBrains Mono", sans-serif';
+            ctx.font = 'bold 19px "JetBrains Mono", sans-serif';
             ctx.fillStyle = '#e2e8f0';
             ctx.textBaseline = 'middle';
             ctx.textAlign = 'center';
             for (let num = 1; num <= 12; num++) {
                 const ang = (num * Math.PI) / 6;
                 ctx.rotate(ang);
-                ctx.translate(0, -r + 36);
+                ctx.translate(0, -r + 31);
                 ctx.rotate(-ang);
                 ctx.fillText(num.toString(), 0, 0);
                 ctx.rotate(ang);
-                ctx.translate(0, r - 36);
+                ctx.translate(0, r - 31);
                 ctx.rotate(-ang);
             }
 
@@ -764,10 +828,10 @@
             const second = now.getSeconds();
 
             const hourAngle = ((hour + minute / 60) * Math.PI) / 6;
-            drawHand(ctx, hourAngle, r * 0.52, 6, '#f8fafc');
+            drawHand(ctx, hourAngle, r * 0.52, 5.5, '#f8fafc');
 
             const minuteAngle = ((minute + second / 60) * Math.PI) / 30;
-            drawHand(ctx, minuteAngle, r * 0.76, 4, '#f8fafc');
+            drawHand(ctx, minuteAngle, r * 0.76, 3.8, '#f8fafc');
 
             if (!config.hideSeconds) {
                 const secondAngle = (second * Math.PI) / 30;
@@ -775,7 +839,7 @@
             }
 
             ctx.beginPath();
-            ctx.arc(0, 0, 5.5, 0, 2 * Math.PI);
+            ctx.arc(0, 0, 5, 0, 2 * Math.PI);
             ctx.fillStyle = '#ef4444';
             ctx.fill();
 
@@ -854,6 +918,18 @@
 
         document.getElementById('input-random-msg').addEventListener('change', toggleRandomMsgUI);
 
+        function toggleVoiceOptionUI() {
+            const isEnabled = document.getElementById('input-voice-alert').checked;
+            const testBtn = document.getElementById('btn-test-voice');
+            testBtn.disabled = !isEnabled;
+            testBtn.classList.toggle('opacity-50', !isEnabled);
+        }
+
+        document.getElementById('input-voice-alert').addEventListener('change', toggleVoiceOptionUI);
+        document.getElementById('btn-test-voice').addEventListener('click', () => {
+            speak10MinWarning();
+        });
+
         function openSettingsModal() {
             initMessagePresetDropdowns();
 
@@ -865,11 +941,13 @@
             document.getElementById('input-absent-names').value = config.absentNames;
             document.getElementById('input-hide-seconds').checked = config.hideSeconds;
             document.getElementById('input-random-msg').checked = config.randomMessage || false;
+            document.getElementById('input-voice-alert').checked = config.voiceAlert10Min !== false;
             document.getElementById('input-msg-before').value = config.msgBefore;
             document.getElementById('input-msg-during').value = config.msgDuring;
             document.getElementById('input-msg-after').value = config.msgAfter;
 
             toggleRandomMsgUI();
+            toggleVoiceOptionUI();
             renderNoticesEditor();
             renderPeriodsEditor();
 
@@ -992,11 +1070,13 @@
             config.absentNames = document.getElementById('input-absent-names').value.trim();
             config.hideSeconds = document.getElementById('input-hide-seconds').checked;
             config.randomMessage = document.getElementById('input-random-msg').checked;
+            config.voiceAlert10Min = document.getElementById('input-voice-alert').checked;
             config.msgBefore = document.getElementById('input-msg-before').value.trim();
             config.msgDuring = document.getElementById('input-msg-during').value.trim();
             config.msgAfter = document.getElementById('input-msg-after').value.trim();
 
             currentPhaseState = null;
+            lastAnnouncedPeriodKey = "";
 
             localStorage.setItem('examBoardConfig_v4', JSON.stringify(config));
             renderStaticUI();
@@ -1011,6 +1091,7 @@
             localStorage.removeItem('examBoardConfig_v3');
             simOffsetMs = null;
             currentPhaseState = null;
+            lastAnnouncedPeriodKey = "";
             document.getElementById('sim-indicator').classList.add('hidden');
             openSettingsModal();
             renderStaticUI();
@@ -1025,6 +1106,7 @@
             const target = new Date();
             target.setHours(parts[0] || 0, parts[1] || 0, parts[2] || 0, 0);
             simOffsetMs = target.getTime() - Date.now();
+            lastAnnouncedPeriodKey = "";
             document.getElementById('sim-indicator').classList.remove('hidden');
             updateDashboard();
             showToast(`가상 시간(${timeVal})이 적용되었습니다.`);
@@ -1032,6 +1114,7 @@
 
         document.getElementById('btn-reset-real-time').addEventListener('click', () => {
             simOffsetMs = null;
+            lastAnnouncedPeriodKey = "";
             document.getElementById('sim-indicator').classList.add('hidden');
             updateDashboard();
             showToast("현재 실제 시스템 시각으로 복귀했습니다.");
