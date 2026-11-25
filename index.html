@@ -69,7 +69,7 @@
     <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-2.5 border-b border-slate-800/80 shrink-0">
         <div class="flex items-center gap-3 flex-wrap">
             <h1 id="header-school-exam" class="text-3xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight text-white">
-                순천승주중학교 &nbsp;2026학년도 제1학기 2차고사
+                순천승주중학교 &nbsp;2026학년도 제2학기 2차고사
             </h1>
         </div>
         <!-- 상태별 자동 변경 응원/안내 문구 -->
@@ -104,7 +104,7 @@
                 </div>
 
                 <!-- 유의사항 리스트: 교실 뒷자리에서도 잘 보이도록 글자 크기 확대 및 줄간격/항목간 간격 최적화 -->
-                <ul id="notices-list" class="flex-1 flex flex-col justify-center gap-2 xl:gap-2.5 overflow-y-auto pr-1 text-xl sm:text-2xl lg:text-[1.5rem] xl:text-[1.72rem] leading-[1.28] break-keep">
+                <ul id="notices-list" class="flex-1 flex flex-col justify-center gap-3 xl:gap-3.5 overflow-y-auto pr-1 text-xl sm:text-2xl lg:text-[1.5rem] xl:text-[1.72rem] leading-[1.45] break-keep">
                     <!-- JS로 렌더링됨 -->
                 </ul>
             </div>
@@ -180,7 +180,7 @@
                 </div>
 
                 <!-- 교시 리스트 컨테이너 (세로 공간을 꽉 채우도록 flex-1 및 균등 분배) -->
-                <div id="timetable-list" class="flex-1 flex flex-col justify-between gap-2 min-h-0">
+                <div id="timetable-list" class="flex-1 flex flex-col justify-between gap-2 overflow-y-auto min-h-0">
                     <!-- JS로 동적 렌더링 -->
                 </div>
             </div>
@@ -435,7 +435,7 @@
 
         // 기본 설정 데이터
         const DEFAULT_CONFIG = {
-            title: "순천승주중학교  2026학년도 제1학기 2차고사",
+            title: "순천승주중학교  2026학년도 제2학기 2차고사",
             date: "2026년 11월 16일 (월)",
             classInfo: "1학년 3반",
             totalStudents: 28,
@@ -553,9 +553,9 @@
             noticesContainer.innerHTML = '';
             
             if (config.notices.length >= 7) {
-                noticesContainer.className = "flex-1 flex flex-col justify-evenly gap-1.5 overflow-y-auto pr-1 text-lg sm:text-xl lg:text-[1.35rem] xl:text-[1.5rem] leading-[1.24] break-keep";
+                noticesContainer.className = "flex-1 flex flex-col justify-evenly gap-2.5 overflow-y-auto pr-1 text-lg sm:text-xl lg:text-[1.35rem] xl:text-[1.5rem] leading-[1.38] break-keep";
             } else {
-                noticesContainer.className = "flex-1 flex flex-col justify-center gap-2 xl:gap-2.5 overflow-y-auto pr-1 text-xl sm:text-2xl lg:text-[1.5rem] xl:text-[1.72rem] leading-[1.28] break-keep";
+                noticesContainer.className = "flex-1 flex flex-col justify-center gap-3 xl:gap-3.5 overflow-y-auto pr-1 text-xl sm:text-2xl lg:text-[1.5rem] xl:text-[1.72rem] leading-[1.45] break-keep";
             }
 
             config.notices.forEach(item => {
@@ -604,13 +604,74 @@
             // 2. 아날로그 시계 그리기
             drawAnalogClock(now);
 
-            // 3. 교시 상태 판별 및 시간표 렌더링 (확대된 메인 시간표에 맞춰 flex-1 행 구성)
+            // 3. 교시 상태 판별 및 시간표 렌더링 (교시 수에 따라 글자 크기 및 여백 자동 축소)
             const timetableContainer = document.getElementById('timetable-list');
             timetableContainer.innerHTML = '';
 
             let activePeriod = null;
             let nextPeriod = null;
             let allCompleted = config.periods.length > 0;
+
+            const periodCount = config.periods.length;
+            let listGapClass = "gap-2";
+            let rowPadClass = "py-2 px-3";
+            let activeNameClass = "col-span-3 text-3xl sm:text-4xl xl:text-[2.7rem] font-extrabold text-white flex items-center justify-center gap-1.5 leading-none";
+            let activeSubClass = "col-span-4 text-4xl sm:text-5xl xl:text-[3.45rem] font-black neon-text-yellow tracking-wide leading-none";
+            let activeTimeClass = "col-span-5 font-mono-clock text-3xl sm:text-4xl xl:text-[2.65rem] font-extrabold text-white tracking-tight leading-none";
+
+            let compNameClass = "col-span-3 text-3xl sm:text-4xl xl:text-[2.45rem] font-bold text-slate-400 flex items-center justify-center gap-1.5 leading-none";
+            let compSubClass = "col-span-4 text-4xl sm:text-5xl xl:text-[3.25rem] font-extrabold text-slate-400 leading-none";
+            let compTimeClass = "col-span-5 font-mono-clock text-3xl sm:text-4xl xl:text-[2.45rem] font-bold text-slate-500 tracking-tight leading-none";
+
+            let upNameClass = "col-span-3 text-3xl sm:text-4xl xl:text-[2.55rem] font-extrabold text-white leading-none";
+            let upSubClass = "col-span-4 text-4xl sm:text-5xl xl:text-[3.35rem] font-black text-[#3b82f6] leading-none";
+            let upTimeClass = "col-span-5 font-mono-clock text-3xl sm:text-4xl xl:text-[2.55rem] font-extrabold text-white tracking-tight leading-none";
+
+            if (periodCount === 5) {
+                listGapClass = "gap-1.5";
+                rowPadClass = "py-1.5 px-3";
+                activeNameClass = "col-span-3 text-2xl sm:text-3xl xl:text-[2.15rem] font-extrabold text-white flex items-center justify-center gap-1.5 leading-none";
+                activeSubClass = "col-span-4 text-3xl sm:text-4xl xl:text-[2.7rem] font-black neon-text-yellow tracking-wide leading-none";
+                activeTimeClass = "col-span-5 font-mono-clock text-2xl sm:text-3xl xl:text-[2.1rem] font-extrabold text-white tracking-tight leading-none";
+
+                compNameClass = "col-span-3 text-2xl sm:text-3xl xl:text-[1.95rem] font-bold text-slate-400 flex items-center justify-center gap-1.5 leading-none";
+                compSubClass = "col-span-4 text-3xl sm:text-4xl xl:text-[2.55rem] font-extrabold text-slate-400 leading-none";
+                compTimeClass = "col-span-5 font-mono-clock text-2xl sm:text-3xl xl:text-[1.95rem] font-bold text-slate-500 tracking-tight leading-none";
+
+                upNameClass = "col-span-3 text-2xl sm:text-3xl xl:text-[2.05rem] font-extrabold text-white leading-none";
+                upSubClass = "col-span-4 text-3xl sm:text-4xl xl:text-[2.6rem] font-black text-[#3b82f6] leading-none";
+                upTimeClass = "col-span-5 font-mono-clock text-2xl sm:text-3xl xl:text-[2.05rem] font-extrabold text-white tracking-tight leading-none";
+            } else if (periodCount === 6) {
+                listGapClass = "gap-1";
+                rowPadClass = "py-1 px-2.5";
+                activeNameClass = "col-span-3 text-xl sm:text-2xl xl:text-[1.8rem] font-extrabold text-white flex items-center justify-center gap-1 leading-none";
+                activeSubClass = "col-span-4 text-2xl sm:text-3xl xl:text-[2.2rem] font-black neon-text-yellow tracking-wide leading-none";
+                activeTimeClass = "col-span-5 font-mono-clock text-xl sm:text-2xl xl:text-[1.75rem] font-extrabold text-white tracking-tight leading-none";
+
+                compNameClass = "col-span-3 text-xl sm:text-2xl xl:text-[1.65rem] font-bold text-slate-400 flex items-center justify-center gap-1 leading-none";
+                compSubClass = "col-span-4 text-2xl sm:text-3xl xl:text-[2.05rem] font-extrabold text-slate-400 leading-none";
+                compTimeClass = "col-span-5 font-mono-clock text-xl sm:text-2xl xl:text-[1.65rem] font-bold text-slate-500 tracking-tight leading-none";
+
+                upNameClass = "col-span-3 text-xl sm:text-2xl xl:text-[1.7rem] font-extrabold text-white leading-none";
+                upSubClass = "col-span-4 text-2xl sm:text-3xl xl:text-[2.1rem] font-black text-[#3b82f6] leading-none";
+                upTimeClass = "col-span-5 font-mono-clock text-xl sm:text-2xl xl:text-[1.7rem] font-extrabold text-white tracking-tight leading-none";
+            } else if (periodCount >= 7) {
+                listGapClass = "gap-1";
+                rowPadClass = "py-0.5 px-2.5";
+                activeNameClass = "col-span-3 text-lg sm:text-xl xl:text-[1.45rem] font-extrabold text-white flex items-center justify-center gap-1 leading-none";
+                activeSubClass = "col-span-4 text-xl sm:text-2xl xl:text-[1.8rem] font-black neon-text-yellow tracking-wide leading-none";
+                activeTimeClass = "col-span-5 font-mono-clock text-lg sm:text-xl xl:text-[1.45rem] font-extrabold text-white tracking-tight leading-none";
+
+                compNameClass = "col-span-3 text-lg sm:text-xl xl:text-[1.35rem] font-bold text-slate-400 flex items-center justify-center gap-1 leading-none";
+                compSubClass = "col-span-4 text-xl sm:text-2xl xl:text-[1.65rem] font-extrabold text-slate-400 leading-none";
+                compTimeClass = "col-span-5 font-mono-clock text-lg sm:text-xl xl:text-[1.35rem] font-bold text-slate-500 tracking-tight leading-none";
+
+                upNameClass = "col-span-3 text-lg sm:text-xl xl:text-[1.4rem] font-extrabold text-white leading-none";
+                upSubClass = "col-span-4 text-xl sm:text-2xl xl:text-[1.7rem] font-black text-[#3b82f6] leading-none";
+                upTimeClass = "col-span-5 font-mono-clock text-lg sm:text-xl xl:text-[1.4rem] font-extrabold text-white tracking-tight leading-none";
+            }
+
+            timetableContainer.className = `flex-1 flex flex-col justify-between ${listGapClass} min-h-0 overflow-hidden`;
 
             config.periods.forEach((p) => {
                 const startDate = parseTimeToday(p.start, now);
@@ -631,45 +692,45 @@
                     }
                 }
 
-                // 교시 행(Row) 생성 - flex-1을 주어 시간표 박스의 세로 높이를 꽉 채워 크게 보이도록 함
+                // 교시 행(Row) 생성
                 const row = document.createElement('div');
                 if (status === 'active') {
-                    row.className = "flex-1 active-period-box grid grid-cols-12 items-center text-center py-2 px-3 rounded-xl transition-all duration-300";
+                    row.className = `flex-1 min-h-0 active-period-box grid grid-cols-12 items-center text-center ${rowPadClass} rounded-xl transition-all duration-300`;
                     row.innerHTML = `
-                        <div class="col-span-3 text-3xl sm:text-4xl xl:text-[2.7rem] font-extrabold text-white flex items-center justify-center gap-1.5">
+                        <div class="${activeNameClass}">
                             <span>${escapeHtml(p.name)}</span>
                         </div>
-                        <div class="col-span-4 text-4xl sm:text-5xl xl:text-[3.45rem] font-black neon-text-yellow tracking-wide leading-tight">
+                        <div class="${activeSubClass}">
                             ${escapeHtml(p.subject)}
                         </div>
-                        <div class="col-span-5 font-mono-clock text-3xl sm:text-4xl xl:text-[2.65rem] font-extrabold text-white tracking-tight">
+                        <div class="${activeTimeClass}">
                             ${escapeHtml(p.start)} ~ ${escapeHtml(p.end)}
                         </div>
                     `;
                 } else if (status === 'completed') {
-                    row.className = "flex-1 completed-period grid grid-cols-12 items-center text-center py-2 px-3 rounded-xl bg-slate-900/40 border border-slate-800/50";
+                    row.className = `flex-1 min-h-0 completed-period grid grid-cols-12 items-center text-center ${rowPadClass} rounded-xl bg-slate-900/40 border border-slate-800/50`;
                     row.innerHTML = `
-                        <div class="col-span-3 text-3xl sm:text-4xl xl:text-[2.45rem] font-bold text-slate-400 flex items-center justify-center gap-1.5">
+                        <div class="${compNameClass}">
                             <span>${escapeHtml(p.name)}</span>
-                            <span class="text-xs sm:text-sm bg-slate-800 text-slate-400 px-2 py-0.5 rounded">종료</span>
+                            <span class="text-[11px] sm:text-xs bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded leading-none">종료</span>
                         </div>
-                        <div class="col-span-4 text-4xl sm:text-5xl xl:text-[3.25rem] font-extrabold text-slate-400 leading-tight">
+                        <div class="${compSubClass}">
                             ${escapeHtml(p.subject)}
                         </div>
-                        <div class="col-span-5 font-mono-clock text-3xl sm:text-4xl xl:text-[2.45rem] font-bold text-slate-500 tracking-tight">
+                        <div class="${compTimeClass}">
                             ${escapeHtml(p.start)} ~ ${escapeHtml(p.end)}
                         </div>
                     `;
                 } else {
-                    row.className = "flex-1 grid grid-cols-12 items-center text-center py-2 px-3 rounded-xl bg-[#0f172a]/90 border border-slate-800/90 transition-all";
+                    row.className = `flex-1 min-h-0 grid grid-cols-12 items-center text-center ${rowPadClass} rounded-xl bg-[#0f172a]/90 border border-slate-800/90 transition-all`;
                     row.innerHTML = `
-                        <div class="col-span-3 text-3xl sm:text-4xl xl:text-[2.55rem] font-extrabold text-white">
+                        <div class="${upNameClass}">
                             ${escapeHtml(p.name)}
                         </div>
-                        <div class="col-span-4 text-4xl sm:text-5xl xl:text-[3.35rem] font-black text-[#3b82f6] leading-tight">
+                        <div class="${upSubClass}">
                             ${escapeHtml(p.subject)}
                         </div>
-                        <div class="col-span-5 font-mono-clock text-3xl sm:text-4xl xl:text-[2.55rem] font-extrabold text-white tracking-tight">
+                        <div class="${upTimeClass}">
                             ${escapeHtml(p.start)} ~ ${escapeHtml(p.end)}
                         </div>
                     `;
@@ -713,58 +774,41 @@
                 remContainer.classList.add('border-slate-700/70', 'bg-slate-900/90');
             }
 
-            // 5. 상단 우측 응원/안내 문구 및 종료 10분/5분 전 멘트 자동 전환
+            // 5. 상단 우측 응원/안내 문구 (종료 10분/5분 전 경고 문구 제외, 시간대별 랜덤/설정 문구 표시)
             const encBoxEl = document.getElementById('encouragement-box');
             const encTextEl = document.getElementById('encouragement-text');
 
-            encBoxEl.className = "flex items-center px-5 py-1.5 rounded-full shadow-inner transition-colors duration-300";
-            encTextEl.className = "text-sm sm:text-base lg:text-lg font-bold";
+            encBoxEl.className = "flex items-center bg-slate-900/90 border border-slate-700/70 px-5 py-1.5 rounded-full shadow-inner transition-colors duration-300";
+            encTextEl.className = "text-sm sm:text-base lg:text-lg font-bold text-slate-200";
 
-            let activeRemainingSec = activePeriod ? Math.ceil((activePeriod.endDate - now) / 1000) : null;
-            
-            // 과목명에 수업, 자습, 자율학습, 자기주도학습 등이 포함되어 있는지 확인
+            const activeRemainingSec = activePeriod ? Math.ceil((activePeriod.endDate - now) / 1000) : null;
             const isSpecialStudyPeriod = activePeriod && /수업|자습|자율학습|자기주도학습/.test(activePeriod.subject);
 
-            if (activePeriod && activeRemainingSec <= 300 && !isSpecialStudyPeriod) {
-                encBoxEl.classList.add('bg-red-950/90', 'border', 'border-red-500');
-                encTextEl.classList.add('text-red-300');
-                encTextEl.textContent = "🚨 시험 종료 5분 전입니다. OMR 답안지 마킹을 마무리하세요!";
-            } else if (activePeriod && activeRemainingSec <= 600 && !isSpecialStudyPeriod) {
-                encBoxEl.classList.add('bg-orange-950/90', 'border', 'border-orange-500');
-                encTextEl.classList.add('text-orange-300');
-                encTextEl.textContent = "⚠️ 시험 종료 10분 전입니다. 지금부터 OMR 답안지 교체가 불가능합니다.";
-
-                // 종료 10분 전 진입 시 교시당 1회 음성 안내 실행
+            // 종료 10분 전 진입 시 교시당 1회 음성 안내는 기존처럼 동작
+            if (activePeriod && activeRemainingSec <= 600 && !isSpecialStudyPeriod) {
                 const periodKey = `${activePeriod.name}_${activePeriod.start}_${activePeriod.end}`;
                 if (config.voiceAlert10Min !== false && lastAnnouncedPeriodKey !== periodKey) {
                     lastAnnouncedPeriodKey = periodKey;
                     speak10MinWarning();
                 }
-            } else if (isSpecialStudyPeriod) {
-                encBoxEl.classList.add('bg-slate-900/90', 'border', 'border-slate-700/70');
-                encTextEl.classList.add('text-blue-300');
-                encTextEl.textContent = `📖 현재 ${activePeriod.subject} 시간입니다. 정숙을 유지하고 자율적으로 학습하세요.`;
-            } else {
-                encBoxEl.classList.add('bg-slate-900/90', 'border', 'border-slate-700/70');
-                encTextEl.classList.add('text-slate-200');
+            }
 
-                let newPhase = 'before';
-                if (activePeriod) newPhase = 'during';
-                else if (allCompleted) newPhase = 'after';
+            let newPhase = 'before';
+            if (activePeriod) newPhase = 'during';
+            else if (allCompleted) newPhase = 'after';
 
-                if (config.randomMessage) {
-                    if (currentPhaseState !== newPhase || !currentRandomText) {
-                        currentPhaseState = newPhase;
-                        const list = MESSAGE_PRESETS[newPhase];
-                        currentRandomText = list[Math.floor(Math.random() * list.length)];
-                    }
-                    encTextEl.textContent = currentRandomText;
-                } else {
+            if (config.randomMessage) {
+                if (currentPhaseState !== newPhase || !currentRandomText) {
                     currentPhaseState = newPhase;
-                    if (newPhase === 'during') encTextEl.textContent = config.msgDuring;
-                    else if (newPhase === 'after') encTextEl.textContent = config.msgAfter;
-                    else encTextEl.textContent = config.msgBefore;
+                    const list = MESSAGE_PRESETS[newPhase];
+                    currentRandomText = list[Math.floor(Math.random() * list.length)];
                 }
+                encTextEl.textContent = currentRandomText;
+            } else {
+                currentPhaseState = newPhase;
+                if (newPhase === 'during') encTextEl.textContent = config.msgDuring;
+                else if (newPhase === 'after') encTextEl.textContent = config.msgAfter;
+                else encTextEl.textContent = config.msgBefore;
             }
         }
 
